@@ -1,0 +1,22 @@
+# Xcode & Generated Project
+*.xcodeproj/
+*.xcworkspace/
+!*.xcworkspace/contents.xcworkspacedata
+xcuserdata/
+DerivedData/
+build/
+*.ipa
+*.dSYM.zip
+*.dSYM
+*.mobileprovision
+*.p12
+*.cer
+
+# macOS / Windows
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Swift Package Manager
+.build/
+.swiftpm/

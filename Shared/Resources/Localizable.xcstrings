@@ -1,0 +1,744 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "app.name" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "SysPulse" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "系统脉搏" } }
+      }
+    },
+    "common.available" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Available" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "可用" } }
+      }
+    },
+    "common.average" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Avg" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "均值" } }
+      }
+    },
+    "common.details" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Details" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "详情" } }
+      }
+    },
+    "common.done" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Done" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "完成" } }
+      }
+    },
+    "common.free" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Free" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "空闲" } }
+      }
+    },
+    "common.peak" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Peak" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "峰值" } }
+      }
+    },
+    "common.reset" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Reset" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "重置" } }
+      }
+    },
+    "common.total" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Total" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "总计" } }
+      }
+    },
+    "common.unknown" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Unknown" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "未知" } }
+      }
+    },
+    "common.updated_at" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Updated" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "更新于" } }
+      }
+    },
+    "common.used" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Used" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "已用" } }
+      }
+    },
+    "cpu.cores_header" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Per-Core Utilization" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "分核心利用率" } }
+      }
+    },
+    "cpu.e_core" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "E-Core" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "能效核" } }
+      }
+    },
+    "cpu.history_header" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "60s Load Trend" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "近 60 秒负载趋势" } }
+      }
+    },
+    "cpu.idle" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Idle" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "空闲" } }
+      }
+    },
+    "cpu.note_topology" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Core numbering follows kernel processor indices; P/E labels reflect system performance levels." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "核心编号遵循系统内核序列，性能核与能效核分组读取自系统性能层级接口。" } }
+      }
+    },
+    "cpu.p_core" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "P-Core" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "性能核" } }
+      }
+    },
+    "cpu.standard_core" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Core" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "核心" } }
+      }
+    },
+    "cpu.subtitle" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Per-Core Load" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "多核实时负载" } }
+      }
+    },
+    "cpu.system" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "System" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "系统态" } }
+      }
+    },
+    "cpu.title" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "CPU" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "处理器" } }
+      }
+    },
+    "cpu.topology" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Core Topology" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "核心架构" } }
+      }
+    },
+    "cpu.topology_hybrid_format" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "%dP + %dE (%d Cores)" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "%d 性能核 + %d 能效核（共 %d 核）" } }
+      }
+    },
+    "cpu.topology_uniform_format" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "%d Physical Cores" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "%d 物理核心" } }
+      }
+    },
+    "cpu.usage_total" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Total Usage" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "总占用率" } }
+      }
+    },
+    "cpu.user" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "User" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "用户态" } }
+      }
+    },
+    "dashboard.live" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Live" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "实时监控中" } }
+      }
+    },
+    "dashboard.paused" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Paused" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "已暂停" } }
+      }
+    },
+    "dashboard.section.connectivity" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Network & Device" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "网络与硬件" } }
+      }
+    },
+    "dashboard.section.performance" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Performance" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "核心性能" } }
+      }
+    },
+    "dashboard.section.system" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Storage & Thermal" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "储存与热状态" } }
+      }
+    },
+    "dashboard.title" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "System Status" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "系统状态" } }
+      }
+    },
+    "device.architecture" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Architecture" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "指令集架构" } }
+      }
+    },
+    "device.boot_time" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Last Boot" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "上次开机时间" } }
+      }
+    },
+    "device.chip_name" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Chip (SoC)" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "芯片型号" } }
+      }
+    },
+    "device.chip_section" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Chip Specifications" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "芯片规格" } }
+      }
+    },
+    "device.cpu_spec" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "CPU Cores" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "CPU 核心" } }
+      }
+    },
+    "device.database_fallback" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Dynamic hardware detection (unlisted model fallback)" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "动态硬件探测（未收录机型自动兜底）" } }
+      }
+    },
+    "device.database_matched" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Matched in built-in Apple Silicon database" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "已匹配内置离线芯片规格库" } }
+      }
+    },
+    "device.gpu_spec" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "GPU" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "图形处理器" } }
+      }
+    },
+    "device.identifier" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Model Identifier" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "设备内部代号" } }
+      }
+    },
+    "device.model" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Device Model" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "设备型号" } }
+      }
+    },
+    "device.neural_engine" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Neural Engine" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "神经网络引擎" } }
+      }
+    },
+    "device.os_build" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Build Number" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "内部版本号" } }
+      }
+    },
+    "device.os_version" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "System Version" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "系统版本" } }
+      }
+    },
+    "device.process_node" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Process Node" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "制程工艺" } }
+      }
+    },
+    "device.ram_spec" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Memory Spec" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "内存规格" } }
+      }
+    },
+    "device.release_year" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Release Year" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "发布年份" } }
+      }
+    },
+    "device.system_section" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Device & System" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "设备与系统" } }
+      }
+    },
+    "device.title" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Device & Chip" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "设备与芯片" } }
+      }
+    },
+    "device.uptime" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Uptime" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "已连续运行" } }
+      }
+    },
+    "device.uptime_section" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Uptime & Boot" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "开机与运行时长" } }
+      }
+    },
+    "memory.active" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Active" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "活跃内存" } }
+      }
+    },
+    "memory.app_headroom" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "App Available Headroom" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "当前应用可用余量" } }
+      }
+    },
+    "memory.breakdown" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Memory Breakdown" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "内存构成明细" } }
+      }
+    },
+    "memory.compressed" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Compressed" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "已压缩内存" } }
+      }
+    },
+    "memory.free" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Free" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "完全空闲" } }
+      }
+    },
+    "memory.history_header" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "60s Usage Trend" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "近 60 秒内存占用" } }
+      }
+    },
+    "memory.inactive" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Cached / Inactive" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "缓存 / 非活跃" } }
+      }
+    },
+    "memory.note_pressure" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "iOS caches files in inactive memory and reclaims them automatically when apps need RAM." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "iOS 会主动利用非活跃内存缓存文件并在需要时即时回收，内存使用率较高通常属于正常优化机制。" } }
+      }
+    },
+    "memory.physical_total" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Physical RAM" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "物理内存" } }
+      }
+    },
+    "memory.title" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Memory" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "内存" } }
+      }
+    },
+    "memory.used_percent" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Memory Usage" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "内存占用" } }
+      }
+    },
+    "memory.wired" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Wired (Kernel)" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "联动内存 (内核)" } }
+      }
+    },
+    "network.boot_traffic" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Traffic Since Boot" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "开机以来累计流量" } }
+      }
+    },
+    "network.cellular_traffic" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Cellular Interface" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "蜂窝网卡累计" } }
+      }
+    },
+    "network.download" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Download" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "下载" } }
+      }
+    },
+    "network.history_header" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "60s Speed Waveform" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "近 60 秒网速曲线" } }
+      }
+    },
+    "network.interface.cellular" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Cellular" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "蜂窝网络" } }
+      }
+    },
+    "network.interface.offline" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Offline" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "无网络连接" } }
+      }
+    },
+    "network.interface.other" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Connected" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "已连接" } }
+      }
+    },
+    "network.interface.wifi" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Wi-Fi" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "Wi-Fi" } }
+      }
+    },
+    "network.interface.wired" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Ethernet" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "有线网络" } }
+      }
+    },
+    "network.peak_download" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Peak Download" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "下载峰值" } }
+      }
+    },
+    "network.peak_upload" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Peak Upload" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "上传峰值" } }
+      }
+    },
+    "network.title" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Network Speed" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "网速监控" } }
+      }
+    },
+    "network.today_traffic" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Today's Recorded Traffic" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "今日记录流量" } }
+      }
+    },
+    "network.upload" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Upload" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "上传" } }
+      }
+    },
+    "network.wifi_traffic" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Wi-Fi Interface" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "Wi-Fi 网卡累计" } }
+      }
+    },
+    "network.zero_permission_note" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Passive kernel interface counters (getifaddrs) — zero network or location permissions required." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "通过系统网卡字节计数器（getifaddrs）被动统计，无需定位权限且不主动发包。" } }
+      }
+    },
+    "settings.about_section" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "About & Compliance" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "关于与隐私合规" } }
+      }
+    },
+    "settings.build_appstore" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "App Store (WidgetKit & App Group)" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "完整上架版（含小组件与 App Group）" } }
+      }
+    },
+    "settings.build_mode" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Build Mode" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "构建模式" } }
+      }
+    },
+    "settings.build_sideload" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Sideload (Free Apple ID Ready)" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "免费自签测试版（免 App Group）" } }
+      }
+    },
+    "settings.interval" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Refresh Interval" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "刷新频率" } }
+      }
+    },
+    "settings.privacy_desc" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "All telemetry is computed locally on-device using public iOS APIs. Nothing leaves your iPhone." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "所有硬件状态均在本地通过苹果公开接口计算，不上传任何数据，不申请任何敏感权限。" } }
+      }
+    },
+    "settings.privacy_title" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Zero Data Collection" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "零数据收集" } }
+      }
+    },
+    "settings.reset_confirm" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Session peaks and today's traffic counters have been reset." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "已重置本次会话峰值与今日流量记录。" } }
+      }
+    },
+    "settings.reset_peaks" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Reset Session Peaks & Today Traffic" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "重置会话峰值与今日流量" } }
+      }
+    },
+    "settings.sampling_section" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Sampling & Display" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "采样与显示" } }
+      }
+    },
+    "settings.session_section" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Session Data" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "会话数据" } }
+      }
+    },
+    "settings.title" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Settings" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "设置" } }
+      }
+    },
+    "settings.unit_bits" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Bits/s (Kbps, Mbps)" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "比特速率 (Kbps, Mbps)" } }
+      }
+    },
+    "settings.unit_bytes" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Bytes/s (KB/s, MB/s)" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "字节速率 (KB/s, MB/s)" } }
+      }
+    },
+    "settings.unit_speed" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Network Speed Unit" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "网速显示单位" } }
+      }
+    },
+    "settings.version" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "App Version" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "应用版本" } }
+      }
+    },
+    "storage.available_immediate" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Immediately Free" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "立即可用空间" } }
+      }
+    },
+    "storage.available_important" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Available (System)" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "系统可用空间" } }
+      }
+    },
+    "storage.breakdown" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Capacity Overview" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "容量分布" } }
+      }
+    },
+    "storage.note" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "System available space aligns with iOS Settings and includes temporary caches that iOS can reclaim automatically." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "「系统可用空间」与 iOS 设置中显示口径一致，包含系统可在空间紧张时自动清理的临时缓存。" } }
+      }
+    },
+    "storage.purgeable" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Purgeable Cache" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "系统可清理缓存" } }
+      }
+    },
+    "storage.title" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Storage" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "储存空间" } }
+      }
+    },
+    "storage.used_space" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Used Space" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "已用空间" } }
+      }
+    },
+    "thermal.critical" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Critical" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "过热降频" } }
+      }
+    },
+    "thermal.desc.critical" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Extreme thermal state! Heavy throttling active; let the device cool down immediately." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "处于严重过热警戒状态！系统已大幅降频限流，建议暂停高负载使用并散热。" } }
+      }
+    },
+    "thermal.desc.fair" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Device is slightly warm. Background tasks may be gently deferred." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "机身有轻微温热感，系统可能会适度延后部分非关键后台任务。" } }
+      }
+    },
+    "thermal.desc.nominal" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Operating within normal temperature range. Full CPU & GPU performance available." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "设备处于正常温度区间，处理器与图形性能完全释放。" } }
+      }
+    },
+    "thermal.desc.serious" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "High thermal load. CPU/GPU frequencies and screen brightness may be throttled." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "发热量较高，系统可能已启动降频、降低刷新率或调暗屏幕亮度以控制温度。" } }
+      }
+    },
+    "thermal.fair" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Fair" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "轻微发热" } }
+      }
+    },
+    "thermal.log_header" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Session Thermal Log" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "本次会话状态变化记录" } }
+      }
+    },
+    "thermal.nominal" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Nominal" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "正常" } }
+      }
+    },
+    "thermal.note_api" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Uses Apple's official ProcessInfo.thermalState API (App Store compliant; exact °C sensor values are restricted on iOS)." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "基于苹果官方 ProcessInfo.thermalState 公开接口（符合 App Store 规范；iOS 沙盒不开放具体摄氏度传感器数值）。" } }
+      }
+    },
+    "thermal.scale_header" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Thermal Levels" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "系统四档热状态" } }
+      }
+    },
+    "thermal.serious" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Serious" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "严重发热" } }
+      }
+    },
+    "thermal.title" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Thermal State" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "发热状态" } }
+      }
+    },
+    "uptime.days_short" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "d" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "天" } }
+      }
+    },
+    "uptime.hours_short" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "h" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "小时" } }
+      }
+    },
+    "uptime.minutes_short" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "m" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "分" } }
+      }
+    },
+    "uptime.seconds_short" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "s" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "秒" } }
+      }
+    },
+    "widget.description" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "View CPU, Memory, Storage, and Thermal status at a glance." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "一屏查看 CPU、内存、储存与发热状态概览。" } }
+      }
+    },
+    "widget.display_name" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "System Overview" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "系统状态概览" } }
+      }
+    },
+    "widget.snapshot_label" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Snapshot" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "快照" } }
+      }
+    }
+  },
+  "version" : "1.0"
+}
