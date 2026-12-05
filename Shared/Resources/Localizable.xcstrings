@@ -517,6 +517,36 @@
         "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "刷新频率" } }
       }
     },
+    "settings.interval.0_5" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Fastest response, slightly higher overhead" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "响应最快，功耗略高" } }
+      }
+    },
+    "settings.interval.1" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Recommended · Balanced real-time monitoring" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "推荐 · 实时性与功耗均衡" } }
+      }
+    },
+    "settings.interval.2" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Lower power usage for longer sessions" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "较省电，适合长时间观察" } }
+      }
+    },
+    "settings.interval.5" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Ultra-low overhead periodic sampling" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "极低占用，低频巡检" } }
+      }
+    },
+    "settings.interval_desc" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Controls how often CPU, memory, and network metrics are sampled in the foreground." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "控制前台监控时 CPU、内存与网速数据的采样刷新间隔。" } }
+      }
+    },
     "settings.privacy_desc" : {
       "localizations" : {
         "en" : { "stringUnit" : { "state" : "translated", "value" : "All telemetry is computed locally on-device using public iOS APIs. Nothing leaves your iPhone." } },
@@ -565,10 +595,28 @@
         "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "比特速率 (Kbps, Mbps)" } }
       }
     },
+    "settings.unit_bits_example" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Example: 14.80 Mbps" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "示例：14.80 Mbps" } }
+      }
+    },
     "settings.unit_bytes" : {
       "localizations" : {
         "en" : { "stringUnit" : { "state" : "translated", "value" : "Bytes/s (KB/s, MB/s)" } },
         "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "字节速率 (KB/s, MB/s)" } }
+      }
+    },
+    "settings.unit_bytes_example" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Example: 1.85 MB/s" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "示例：1.85 MB/s" } }
+      }
+    },
+    "settings.unit_desc" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Choose between file-transfer bytes per second or broadband bits per second." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "可按习惯切换文件下载常用的字节速率（MB/s）或宽带常用的比特速率（Mbps）。" } }
       }
     },
     "settings.unit_speed" : {

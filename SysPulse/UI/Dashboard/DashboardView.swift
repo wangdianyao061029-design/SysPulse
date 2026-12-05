@@ -8,11 +8,11 @@ enum DashboardDestination: Hashable {
     case thermal
     case network
     case device
+    case settings
 }
 
 struct DashboardView: View {
     let engine: SystemTelemetryEngine
-    @State private var showSettings = false
 
     private let twoColumns = [
         GridItem(.flexible(), spacing: 12),
@@ -100,9 +100,7 @@ struct DashboardView: View {
                 }
 
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button {
-                        showSettings = true
-                    } label: {
+                    NavigationLink(value: DashboardDestination.settings) {
                         Image(systemName: "gearshape")
                             .font(.body.weight(.medium))
                     }
@@ -123,10 +121,9 @@ struct DashboardView: View {
                     NetworkDetailView(engine: engine)
                 case .device:
                     DeviceDetailView(engine: engine)
+                case .settings:
+                    SettingsView(engine: engine)
                 }
-            }
-            .sheet(isPresented: $showSettings) {
-                SettingsView(engine: engine)
             }
         }
     }
