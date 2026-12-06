@@ -20,7 +20,7 @@ struct DeviceDetailView: View {
                 LabeledContent(L10n.tr("device.ram_spec", fallback: "Memory Spec"), value: spec.ramSpec)
                 if let year = spec.releaseYear {
                     LabeledContent(L10n.tr("device.release_year", fallback: "Release Year")) {
-                        Text("\(year)")
+                        Text(verbatim: String(year))
                             .monospacedDigit()
                     }
                 }

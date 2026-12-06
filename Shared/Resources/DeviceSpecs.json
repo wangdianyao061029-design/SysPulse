@@ -282,7 +282,7 @@
     "architecture": "ARM64e (64-bit)",
     "processNode": "3 nm (TSMC N3B)",
     "cpuSummary": "6-core (2P + 4E)",
-    "gpuSummary": "6-core Apple GPU (Ray Tracing)",
+    "gpuSummary": "6-core Apple GPU",
     "neuralEngine": "16-core Neural Engine",
     "ramSpec": "8 GB LPDDR5",
     "releaseYear": 2023
@@ -294,7 +294,7 @@
     "architecture": "ARM64e (64-bit)",
     "processNode": "3 nm (TSMC N3B)",
     "cpuSummary": "6-core (2P + 4E)",
-    "gpuSummary": "6-core Apple GPU (Ray Tracing)",
+    "gpuSummary": "6-core Apple GPU",
     "neuralEngine": "16-core Neural Engine",
     "ramSpec": "8 GB LPDDR5",
     "releaseYear": 2023
@@ -306,7 +306,7 @@
     "architecture": "ARM64e (64-bit)",
     "processNode": "3 nm (TSMC N3E)",
     "cpuSummary": "6-core (2P + 4E)",
-    "gpuSummary": "6-core Apple GPU (Ray Tracing)",
+    "gpuSummary": "6-core Apple GPU",
     "neuralEngine": "16-core Neural Engine",
     "ramSpec": "8 GB LPDDR5X",
     "releaseYear": 2024
@@ -318,7 +318,7 @@
     "architecture": "ARM64e (64-bit)",
     "processNode": "3 nm (TSMC N3E)",
     "cpuSummary": "6-core (2P + 4E)",
-    "gpuSummary": "6-core Apple GPU (Ray Tracing)",
+    "gpuSummary": "6-core Apple GPU",
     "neuralEngine": "16-core Neural Engine",
     "ramSpec": "8 GB LPDDR5X",
     "releaseYear": 2024
@@ -330,7 +330,7 @@
     "architecture": "ARM64e (64-bit)",
     "processNode": "3 nm (TSMC N3E)",
     "cpuSummary": "6-core (2P + 4E)",
-    "gpuSummary": "5-core Apple GPU (Ray Tracing)",
+    "gpuSummary": "5-core Apple GPU",
     "neuralEngine": "16-core Neural Engine",
     "ramSpec": "8 GB LPDDR5X",
     "releaseYear": 2024
@@ -342,7 +342,7 @@
     "architecture": "ARM64e (64-bit)",
     "processNode": "3 nm (TSMC N3E)",
     "cpuSummary": "6-core (2P + 4E)",
-    "gpuSummary": "5-core Apple GPU (Ray Tracing)",
+    "gpuSummary": "5-core Apple GPU",
     "neuralEngine": "16-core Neural Engine",
     "ramSpec": "8 GB LPDDR5X",
     "releaseYear": 2024
@@ -354,7 +354,7 @@
     "architecture": "ARM64e (64-bit)",
     "processNode": "3 nm (TSMC N3E)",
     "cpuSummary": "6-core (2P + 4E)",
-    "gpuSummary": "4-core Apple GPU (Ray Tracing)",
+    "gpuSummary": "4-core Apple GPU",
     "neuralEngine": "16-core Neural Engine",
     "ramSpec": "8 GB LPDDR5X",
     "releaseYear": 2025
@@ -366,7 +366,7 @@
     "architecture": "ARM64e (64-bit)",
     "processNode": "3 nm (TSMC N3P)",
     "cpuSummary": "6-core (2P + 4E)",
-    "gpuSummary": "6-core Apple GPU (Ray Tracing)",
+    "gpuSummary": "6-core Apple GPU",
     "neuralEngine": "16-core Neural Engine",
     "ramSpec": "12 GB LPDDR5X",
     "releaseYear": 2025
@@ -378,7 +378,7 @@
     "architecture": "ARM64e (64-bit)",
     "processNode": "3 nm (TSMC N3P)",
     "cpuSummary": "6-core (2P + 4E)",
-    "gpuSummary": "6-core Apple GPU (Ray Tracing)",
+    "gpuSummary": "6-core Apple GPU",
     "neuralEngine": "16-core Neural Engine",
     "ramSpec": "12 GB LPDDR5X",
     "releaseYear": 2025
@@ -390,7 +390,7 @@
     "architecture": "ARM64e (64-bit)",
     "processNode": "3 nm (TSMC N3P)",
     "cpuSummary": "6-core (2P + 4E)",
-    "gpuSummary": "5-core Apple GPU (Ray Tracing)",
+    "gpuSummary": "5-core Apple GPU",
     "neuralEngine": "16-core Neural Engine",
     "ramSpec": "8 GB LPDDR5X",
     "releaseYear": 2025
@@ -402,7 +402,7 @@
     "architecture": "ARM64e (64-bit)",
     "processNode": "3 nm (TSMC N3P)",
     "cpuSummary": "6-core (2P + 4E)",
-    "gpuSummary": "5-core Apple GPU (Ray Tracing)",
+    "gpuSummary": "5-core Apple GPU",
     "neuralEngine": "16-core Neural Engine",
     "ramSpec": "12 GB LPDDR5X",
     "releaseYear": 2025
@@ -474,7 +474,7 @@
     "architecture": "ARM64e (64-bit)",
     "processNode": "3 nm (TSMC N3B)",
     "cpuSummary": "6-core (2P + 4E)",
-    "gpuSummary": "5-core Apple GPU (Ray Tracing)",
+    "gpuSummary": "5-core Apple GPU",
     "neuralEngine": "16-core Neural Engine",
     "ramSpec": "8 GB LPDDR5",
     "releaseYear": 2024
@@ -486,7 +486,7 @@
     "architecture": "ARM64e (64-bit)",
     "processNode": "3 nm (TSMC N3B)",
     "cpuSummary": "6-core (2P + 4E)",
-    "gpuSummary": "5-core Apple GPU (Ray Tracing)",
+    "gpuSummary": "5-core Apple GPU",
     "neuralEngine": "16-core Neural Engine",
     "ramSpec": "8 GB LPDDR5",
     "releaseYear": 2024
@@ -498,7 +498,7 @@
     "architecture": "ARM64e (64-bit)",
     "processNode": "3 nm (TSMC N3E)",
     "cpuSummary": "9/10-core (3/4P + 6E)",
-    "gpuSummary": "10-core Apple GPU (Ray Tracing)",
+    "gpuSummary": "10-core Apple GPU",
     "neuralEngine": "16-core Neural Engine",
     "ramSpec": "8/16 GB LPDDR5X",
     "releaseYear": 2024
@@ -510,7 +510,7 @@
     "architecture": "ARM64e (64-bit)",
     "processNode": "3 nm (TSMC N3E)",
     "cpuSummary": "9/10-core (3/4P + 6E)",
-    "gpuSummary": "10-core Apple GPU (Ray Tracing)",
+    "gpuSummary": "10-core Apple GPU",
     "neuralEngine": "16-core Neural Engine",
     "ramSpec": "8/16 GB LPDDR5X",
     "releaseYear": 2024

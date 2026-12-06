@@ -3,10 +3,11 @@ import SwiftUI
 struct AboutView: View {
     @Bindable var engine: SystemTelemetryEngine
     @State private var showResetBanner = false
+    @State private var resetHapticTrigger = 0
 
     private var appVersion: String {
-        let short = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "2.0.0"
-        let build = Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "3"
+        let short = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "2.0.1"
+        let build = Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "4"
         return "\(short) (\(build))"
     }
 
@@ -49,12 +50,14 @@ struct AboutView: View {
                     Button(role: .destructive) {
                         engine.resetSessionMetrics()
                         showResetBanner = true
+                        resetHapticTrigger += 1
                     } label: {
                         Label(
                             L10n.tr("settings.reset_peaks", fallback: "Reset Session Peaks & Today Traffic"),
                             systemImage: "arrow.counterclockwise"
                         )
                     }
+                    .sensoryFeedback(.success, trigger: resetHapticTrigger)
 
                     if showResetBanner {
                         Text(L10n.tr("settings.reset_confirm", fallback: "Session peaks and today's traffic counters have been reset."))

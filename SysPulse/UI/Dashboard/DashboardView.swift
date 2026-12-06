@@ -57,15 +57,24 @@ struct DashboardView: View {
                             Gauge(value: engine.cpu.totalUsage, in: 0...1) {
                                 Image(systemName: "cpu")
                             } currentValueLabel: {
-                                Text(MetricFormatters.percent(engine.cpu.totalUsage, decimals: 0))
+                                Text(MetricFormatters.percent(engine.cpu.totalUsage, decimals: 1))
                                     .monospacedDigit()
+                                    .minimumScaleFactor(0.55)
+                                    .lineLimit(1)
                             }
                             .gaugeStyle(.accessoryCircularCapacity)
                             .tint(MetricTint.cpu(engine.cpu.totalUsage))
 
                             VStack(alignment: .leading, spacing: 3) {
-                                Text(L10n.tr("cpu.title", fallback: "CPU"))
-                                    .font(.headline)
+                                HStack {
+                                    Text(L10n.tr("cpu.title", fallback: "CPU"))
+                                        .font(.headline)
+                                    Spacer(minLength: 4)
+                                    Text(MetricFormatters.percent(engine.cpu.totalUsage, decimals: 1))
+                                        .font(.subheadline)
+                                        .monospacedDigit()
+                                        .foregroundStyle(.secondary)
+                                }
                                 Text(engine.cpu.topologyDescription)
                                     .font(.subheadline)
                                     .foregroundStyle(.secondary)
@@ -246,20 +255,6 @@ struct DashboardView: View {
             }
             .navigationTitle(L10n.tr("dashboard.title", fallback: "System Status"))
             .toolbar {
-                ToolbarItem(placement: .topBarLeading) {
-                    Button {
-                        engine.togglePause()
-                    } label: {
-                        Label(
-                            engine.isRunning
-                                ? L10n.tr("dashboard.live", fallback: "Live")
-                                : L10n.tr("dashboard.paused", fallback: "Paused"),
-                            systemImage: engine.isRunning ? "pause.fill" : "play.fill"
-                        )
-                    }
-                    .tint(engine.isRunning ? .green : .orange)
-                }
-
                 ToolbarItem(placement: .topBarTrailing) {
                     Button {
                         showQuickSettings.toggle()

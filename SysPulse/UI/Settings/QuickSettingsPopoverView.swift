@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Pure system-native floating popover anchored to the Home dashboard toolbar button.
+/// Pure system-native floating popover with secondary navigation menus for Refresh Interval and Speed Unit.
 struct QuickSettingsPopoverView: View {
     @Bindable var engine: SystemTelemetryEngine
 
@@ -9,7 +9,7 @@ struct QuickSettingsPopoverView: View {
 
         NavigationStack {
             Form {
-                Section(L10n.tr("settings.interval", fallback: "Refresh Interval")) {
+                Section {
                     Picker(
                         L10n.tr("settings.interval", fallback: "Refresh Interval"),
                         selection: $engine.refreshInterval
@@ -18,11 +18,8 @@ struct QuickSettingsPopoverView: View {
                             Text(option.label).tag(option)
                         }
                     }
-                    .pickerStyle(.segmented)
-                    .labelsHidden()
-                }
+                    .pickerStyle(.navigationLink)
 
-                Section(L10n.tr("settings.unit_speed", fallback: "Network Speed Unit")) {
                     Picker(
                         L10n.tr("settings.unit_speed", fallback: "Network Speed Unit"),
                         selection: $engine.speedUnit
@@ -31,13 +28,12 @@ struct QuickSettingsPopoverView: View {
                             Text(unit.title).tag(unit)
                         }
                     }
-                    .pickerStyle(.inline)
-                    .labelsHidden()
+                    .pickerStyle(.navigationLink)
                 }
             }
             .navigationTitle(L10n.tr("quick_settings.title", fallback: "Quick Settings"))
             .navigationBarTitleDisplayMode(.inline)
         }
-        .frame(width: 310, height: 300)
+        .frame(width: 310, height: 250)
     }
 }
