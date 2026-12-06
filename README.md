@@ -1,6 +1,6 @@
-# SysPulse（系统脉搏）— iOS 系统状态监控 App
+# SysPulse（系统脉搏）— iOS 26+ 纯原生系统状态监控 App
 
-一款采用 **Apple 原生健康/设置卡片风格** 打造的轻量级 iOS 系统状态监控应用。全链路仅使用苹果公开合规 API，**零敏感权限申请、零数据上传**，最低支持 **iOS 17.0+**，并提供中英双语界面。
+一款 **100% 采用 SwiftUI 系统原生控件与默认样式** 打造的轻量级 iOS 系统状态监控应用。最低支持 **iOS 26.0+**（Xcode 26 SDK 编译），在 iOS 26 上完整呈现系统原生默认外观（含 Liquid Glass 导航/底部 Tab/悬浮窗材质），升级至 **iOS 27 及更高版本**时自动跟随系统新风格；全链路仅使用苹果公开合规 API，**零敏感权限申请、零数据上传**，并支持应用内免重启中英双语切换。
 
 ## 核心功能
 
@@ -36,7 +36,7 @@
 │   └── Resources/                      # Localizable.xcstrings / DeviceSpecs.json / PrivacyInfo.xcprivacy / Assets.xcassets
 ├── SysPulse/                           # 主 App 源码、图标与多语言显示名
 │   ├── App/
-│   └── UI/                             # Dashboard / Components / Details / Settings
+│   └── UI/                             # Navigation / Dashboard / Details / Settings / About（纯原生 List/Form/Gauge/Picker）
 ├── SysPulseWidget/Sources/             # 中等尺寸桌面小组件
 └── SysPulseTests/                      # 核心算法与存储单元测试
 ```

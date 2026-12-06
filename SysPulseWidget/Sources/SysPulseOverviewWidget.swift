@@ -19,14 +19,11 @@ struct SysPulseOverviewProvider: TimelineProvider {
     func getTimeline(in context: Context, completion: @escaping (Timeline<SysPulseWidgetEntry>) -> Void) {
         let now = Date()
         let entry = SysPulseWidgetEntry(date: now, snapshot: buildCurrentSnapshot())
-        // Refresh roughly every 15 minutes within iOS WidgetKit timeline budget.
         let nextRefresh = Calendar.current.date(byAdding: .minute, value: 15, to: now) ?? now.addingTimeInterval(900)
         let timeline = Timeline(entries: [entry], policy: .after(nextRefresh))
         completion(timeline)
     }
 
-    /// Combines the latest App Group snapshot (for CPU & network speed) with live on-demand
-    /// Memory, Storage, Thermal, and Device readings directly inside the widget process.
     private func buildCurrentSnapshot() -> WidgetSnapshot {
         let saved = SharedSnapshotStore.shared.loadSnapshot()
         let memory = MemoryMonitor().sample()
@@ -66,7 +63,7 @@ struct SysPulseOverviewWidget: Widget {
     }
 }
 
-// MARK: - Medium Widget UI
+// MARK: - Pure Native Medium Widget UI
 
 private struct SysPulseMediumWidgetView: View {
     let entry: SysPulseWidgetEntry
@@ -75,118 +72,83 @@ private struct SysPulseMediumWidgetView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
-            // Header: Device Name + Thermal Pill
-            HStack(spacing: 8) {
-                Image(systemName: "waveform.path.ecg")
-                    .font(.caption.weight(.bold))
-                    .foregroundStyle(.blue)
-
-                Text(snap.deviceName)
-                    .font(.caption.weight(.semibold))
-                    .foregroundStyle(.primary)
-                    .lineLimit(1)
-
-                Text("· \(snap.chipName)")
-                    .font(.caption2)
-                    .foregroundStyle(.secondary)
-                    .lineLimit(1)
+            HStack {
+                Label {
+                    Text(snap.deviceName)
+                        .font(.caption.weight(.semibold))
+                        .lineLimit(1)
+                } icon: {
+                    Image(systemName: "waveform.path.ecg")
+                        .foregroundStyle(.tint)
+                }
 
                 Spacer(minLength: 4)
 
-                HStack(spacing: 4) {
-                    Image(systemName: snap.thermalLevel.symbolName)
-                        .font(.caption2.weight(.semibold))
-                    Text(snap.thermalLevel.title)
-                        .font(.caption2.weight(.semibold))
-                }
-                .foregroundStyle(thermalColor(snap.thermalLevel))
-                .padding(.horizontal, 7)
-                .padding(.vertical, 3)
-                .background(thermalColor(snap.thermalLevel).opacity(0.14), in: Capsule())
+                Label(snap.thermalLevel.title, systemImage: snap.thermalLevel.symbolName)
+                    .font(.caption2.weight(.semibold))
+                    .foregroundStyle(snap.thermalLevel.tintColor)
             }
 
-            // 3 Core Gauges: CPU / Memory / Storage
             HStack(spacing: 12) {
-                WidgetGaugeTile(
+                WidgetGaugeColumn(
                     title: L10n.tr("cpu.title", fallback: "CPU"),
                     progress: snap.cpuUsage,
-                    valueText: MetricFormatters.percent(snap.cpuUsage, decimals: 0),
                     subtitle: L10n.tr("widget.snapshot_label", fallback: "Snapshot"),
-                    tint: .blue
+                    tint: MetricTint.cpu(snap.cpuUsage)
                 )
 
-                WidgetGaugeTile(
+                WidgetGaugeColumn(
                     title: L10n.tr("memory.title", fallback: "Memory"),
                     progress: snap.memoryUsage,
-                    valueText: MetricFormatters.percent(snap.memoryUsage, decimals: 0),
                     subtitle: MetricFormatters.memory(snap.memoryUsedBytes),
-                    tint: .indigo
+                    tint: MetricTint.memory(snap.memoryUsage)
                 )
 
-                WidgetGaugeTile(
+                WidgetGaugeColumn(
                     title: L10n.tr("storage.title", fallback: "Storage"),
                     progress: snap.storageUsage,
-                    valueText: MetricFormatters.percent(snap.storageUsage, decimals: 0),
                     subtitle: "\(L10n.tr("common.free", fallback: "Free")) \(MetricFormatters.storage(snap.storageAvailableBytes))",
-                    tint: .cyan
+                    tint: MetricTint.storage(snap.storageUsage)
                 )
             }
 
-            // Footer: Timestamp
             HStack {
                 Text("\(L10n.tr("common.updated_at", fallback: "Updated")) \(MetricFormatters.timeOfDay(snap.updatedAt))")
-                    .font(.system(size: 10))
+                    .font(.caption2)
                     .monospacedDigit()
                     .foregroundStyle(.tertiary)
                 Spacer()
                 Text(L10n.tr("app.name", fallback: "SysPulse"))
-                    .font(.system(size: 10, weight: .semibold))
+                    .font(.caption2.weight(.semibold))
                     .foregroundStyle(.tertiary)
             }
-        }
-        .padding(.vertical, 2)
-    }
-
-    private func thermalColor(_ level: ThermalLevel) -> Color {
-        switch level {
-        case .nominal: return .green
-        case .fair: return .yellow
-        case .serious: return .orange
-        case .critical: return .red
         }
     }
 }
 
-private struct WidgetGaugeTile: View {
+private struct WidgetGaugeColumn: View {
     let title: String
     let progress: Double
-    let valueText: String
     let subtitle: String
     let tint: Color
 
     var body: some View {
-        VStack(spacing: 5) {
-            ZStack {
-                Circle()
-                    .stroke(tint.opacity(0.18), lineWidth: 6)
-                Circle()
-                    .trim(from: 0, to: CGFloat(min(max(progress, 0), 1)))
-                    .stroke(tint, style: StrokeStyle(lineWidth: 6, lineCap: .round))
-                    .rotationEffect(.degrees(-90))
-                Text(valueText)
-                    .font(.system(size: 13, weight: .bold, design: .rounded))
+        VStack(spacing: 4) {
+            Gauge(value: min(max(progress, 0), 1), in: 0...1) {
+                Text(title)
+            } currentValueLabel: {
+                Text(MetricFormatters.percent(progress, decimals: 0))
                     .monospacedDigit()
-                    .foregroundStyle(.primary)
             }
-            .frame(width: 48, height: 48)
+            .gaugeStyle(.accessoryCircularCapacity)
+            .tint(tint)
 
             Text(title)
                 .font(.caption2.weight(.semibold))
-                .foregroundStyle(.primary)
                 .lineLimit(1)
 
             Text(subtitle)
-                .font(.system(size: 10))
+                .font(.caption2)
                 .monospacedDigit()
                 .foregroundStyle(.secondary)
                 .lineLimit(1)

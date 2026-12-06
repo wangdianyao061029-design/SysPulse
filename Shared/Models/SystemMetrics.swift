@@ -347,7 +347,7 @@ struct DeviceInfo: Equatable, Sendable {
         identifier: "iPhone",
         marketingName: "iPhone",
         osName: "iOS",
-        osVersion: "17.0",
+        osVersion: "26.0",
         osBuild: "",
         bootDate: Date(),
         uptime: 0,

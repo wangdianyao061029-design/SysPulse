@@ -13,24 +13,23 @@ struct MainTabView: View {
         let _ = engine.appLanguage
 
         TabView(selection: $selectedTab) {
-            DashboardView(engine: engine)
-                .tabItem {
-                    Label(
-                        L10n.tr("tab.home", fallback: "Home"),
-                        systemImage: "waveform.path.ecg"
-                    )
-                }
-                .tag(AppTab.home)
+            Tab(
+                L10n.tr("tab.home", fallback: "Home"),
+                systemImage: "waveform.path.ecg",
+                value: AppTab.home
+            ) {
+                DashboardView(engine: engine)
+            }
 
-            AboutView(engine: engine)
-                .tabItem {
-                    Label(
-                        L10n.tr("tab.about", fallback: "About"),
-                        systemImage: "info.circle"
-                    )
-                }
-                .tag(AppTab.about)
+            Tab(
+                L10n.tr("tab.about", fallback: "About"),
+                systemImage: "info.circle",
+                value: AppTab.about
+            ) {
+                AboutView(engine: engine)
+            }
         }
+        .tabBarMinimizeBehavior(.automatic)
         .environment(\.locale, engine.appLanguage.locale)
     }
 }

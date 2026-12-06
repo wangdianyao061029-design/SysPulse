@@ -4,124 +4,85 @@ struct ThermalDetailView: View {
     let engine: SystemTelemetryEngine
 
     var body: some View {
+        let _ = engine.appLanguage
         let current = engine.thermalLevel
 
-        ScrollView {
-            VStack(alignment: .leading, spacing: 16) {
-                // Hero Status Card
-                AppleCard {
-                    VStack(alignment: .leading, spacing: 14) {
-                        HStack(spacing: 14) {
-                            Image(systemName: current.symbolName)
-                                .font(.system(size: 32, weight: .semibold))
-                                .foregroundStyle(current.tintColor)
-                                .frame(width: 56, height: 56)
-                                .background(current.tintColor.opacity(0.15), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+        List {
+            // Current Thermal State Section
+            Section {
+                VStack(alignment: .leading, spacing: 10) {
+                    Label {
+                        Text(current.title)
+                            .font(.title3.weight(.semibold))
+                    } icon: {
+                        Image(systemName: current.symbolName)
+                            .foregroundStyle(current.tintColor)
+                    }
 
-                            VStack(alignment: .leading, spacing: 4) {
-                                Text(current.title)
-                                    .font(.title2.weight(.bold))
-                                    .foregroundStyle(.primary)
+                    Gauge(value: Double(current.rawValue + 1), in: 0...4) {
+                        EmptyView()
+                    }
+                    .gaugeStyle(.accessoryLinearCapacity)
+                    .tint(current.tintColor)
 
-                                Text(current.explanation)
-                                    .font(.subheadline)
-                                    .foregroundStyle(.secondary)
-                            }
+                    Text(current.explanation)
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                }
+                .padding(.vertical, 4)
+            }
+
+            // 4-Level Scale Reference Section
+            Section {
+                ForEach(ThermalLevel.allCases) { level in
+                    let isCurrent = level == current
+                    HStack(alignment: .top, spacing: 12) {
+                        Image(systemName: level.symbolName)
+                            .foregroundStyle(level.tintColor)
+                            .frame(width: 22)
+
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(level.title)
+                                .font(isCurrent ? .headline : .body)
+                            Text(level.explanation)
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
                         }
 
-                        HStack(spacing: 8) {
-                            ForEach(ThermalLevel.allCases) { step in
-                                let isReached = step.rawValue <= current.rawValue
-                                Capsule(style: .continuous)
-                                    .fill(isReached ? current.tintColor : Color(.tertiarySystemFill))
-                                    .frame(height: 10)
-                            }
+                        Spacer(minLength: 8)
+
+                        if isCurrent {
+                            Image(systemName: "checkmark")
+                                .font(.body.weight(.semibold))
+                                .foregroundStyle(.tint)
                         }
                     }
+                    .padding(.vertical, 2)
                 }
+            } header: {
+                Text(L10n.tr("thermal.scale_header", fallback: "Thermal Levels"))
+            } footer: {
+                Text(L10n.tr("thermal.note_api", fallback: "Uses Apple's official ProcessInfo.thermalState API (App Store compliant)."))
+            }
 
-                // 4-Level Scale Reference Card
-                AppleCard {
-                    VStack(alignment: .leading, spacing: 12) {
-                        CardHeaderView(
-                            icon: "thermometer.medium",
-                            iconColor: current.tintColor,
-                            title: L10n.tr("thermal.scale_header", fallback: "Thermal Levels"),
-                            showChevron: false
-                        )
-
-                        Divider()
-
-                        ForEach(ThermalLevel.allCases) { level in
-                            let isCurrent = level == current
-                            HStack(alignment: .top, spacing: 10) {
-                                Circle()
-                                    .fill(level.tintColor)
-                                    .frame(width: 10, height: 10)
-                                    .padding(.top, 5)
-
-                                VStack(alignment: .leading, spacing: 2) {
-                                    HStack {
-                                        Text(level.title)
-                                            .font(.subheadline.weight(isCurrent ? .bold : .medium))
-                                            .foregroundStyle(.primary)
-
-                                        if isCurrent {
-                                            Image(systemName: "checkmark.circle.fill")
-                                                .font(.caption)
-                                                .foregroundStyle(level.tintColor)
-                                        }
-                                    }
-
-                                    Text(level.explanation)
-                                        .font(.caption)
-                                        .foregroundStyle(.secondary)
-                                }
-                            }
-                            .padding(.vertical, 3)
-                        }
-
-                        Text(L10n.tr("thermal.note_api", fallback: "Uses Apple's official ProcessInfo.thermalState API (App Store compliant)."))
-                            .font(.caption2)
-                            .foregroundStyle(.secondary)
-                            .padding(.top, 4)
-                    }
-                }
-
-                // Session Thermal Log Card
-                AppleCard {
-                    VStack(alignment: .leading, spacing: 10) {
-                        CardHeaderView(
-                            icon: "clock.arrow.circlepath",
-                            iconColor: .blue,
-                            title: L10n.tr("thermal.log_header", fallback: "Session Thermal Log"),
-                            trailingText: "\(engine.thermalEvents.count)",
-                            showChevron: false
-                        )
-
-                        Divider()
-
-                        ForEach(engine.thermalEvents) { event in
-                            HStack {
-                                Circle()
-                                    .fill(event.level.tintColor)
-                                    .frame(width: 8, height: 8)
-                                Text(event.level.title)
-                                    .font(.subheadline.weight(.medium))
-                                Spacer()
-                                Text(MetricFormatters.timeOfDay(event.timestamp))
-                                    .font(.caption)
-                                    .monospacedDigit()
-                                    .foregroundStyle(.secondary)
-                            }
-                            .padding(.vertical, 2)
+            // Session Thermal Log Section
+            Section("\(L10n.tr("thermal.log_header", fallback: "Session Thermal Log")) (\(engine.thermalEvents.count))") {
+                ForEach(engine.thermalEvents) { event in
+                    LabeledContent {
+                        Text(MetricFormatters.timeOfDay(event.timestamp))
+                            .monospacedDigit()
+                    } label: {
+                        Label {
+                            Text(event.level.title)
+                        } icon: {
+                            Image(systemName: "circle.fill")
+                                .imageScale(.small)
+                                .foregroundStyle(event.level.tintColor)
                         }
                     }
                 }
             }
-            .padding(16)
         }
-        .background(Color(.systemGroupedBackground))
         .navigationTitle(L10n.tr("thermal.title", fallback: "Thermal State"))
         .navigationBarTitleDisplayMode(.inline)
     }

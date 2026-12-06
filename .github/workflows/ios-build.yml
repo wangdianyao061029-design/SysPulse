@@ -9,11 +9,16 @@ on:
 
 jobs:
   sideload-unsigned-ipa:
-    name: Build Free-Account Sideload IPA (Unsigned)
-    runs-on: macos-15
+    name: Build Free-Account Sideload IPA (Unsigned, iOS 26+)
+    runs-on: macos-26
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+
+      - name: Verify Xcode 26 & iOS 26 SDK toolchain
+        run: |
+          xcodebuild -version
+          xcodebuild -showsdks
 
       - name: Ensure XcodeGen is installed
         run: |
@@ -21,10 +26,10 @@ jobs:
             brew install xcodegen
           fi
 
-      - name: Generate sideload Xcode project (no App Groups / Widget)
+      - name: Generate sideload Xcode project (iOS 26.0+, no App Groups / Widget)
         run: xcodegen generate --spec project-sideload.yml
 
-      - name: Build unsigned Release app for iOS device
+      - name: Build unsigned Release app for iOS 26+ device
         run: |
           xcodebuild \
             -project SysPulse.xcodeproj \
@@ -37,7 +42,7 @@ jobs:
             CODE_SIGN_IDENTITY="" \
             build
 
-      - name: Package unsigned IPA for Sideloadly / AltStore
+      - name: Package unsigned IPA for Sideloadly / AltStore / ESign
         run: |
           rm -rf Payload SysPulse-Sideload-Unsigned.ipa
           mkdir -p Payload
@@ -53,11 +58,16 @@ jobs:
           retention-days: 30
 
   full-appstore-verify:
-    name: Verify Full App + Widget Build & Unit Tests
-    runs-on: macos-15
+    name: Verify Full App + Widget Build & Unit Tests (iOS 26+)
+    runs-on: macos-26
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+
+      - name: Verify Xcode 26 & iOS 26 SDK toolchain
+        run: |
+          xcodebuild -version
+          xcodebuild -showsdks
 
       - name: Ensure XcodeGen is installed
         run: |
@@ -65,7 +75,7 @@ jobs:
             brew install xcodegen
           fi
 
-      - name: Generate full Xcode project (App + WidgetKit)
+      - name: Generate full Xcode project (iOS 26.0+, App + WidgetKit)
         run: xcodegen generate --spec project.yml
 
       - name: Verify full iOS build (Main App + Widget Extension)
@@ -80,7 +90,7 @@ jobs:
             CODE_SIGN_IDENTITY="" \
             build
 
-      - name: Run unit tests on iOS Simulator
+      - name: Run unit tests on iOS 26 Simulator
         run: |
           SIM_ID=$(xcrun simctl list devices available iPhone -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; devs=[x for r,l in sorted(d.items(), reverse=True) for x in l if x.get('isAvailable') and 'iPhone' in x.get('name','')]; print(devs[0]['udid'] if devs else '')")
           echo "Using Simulator UDID: $SIM_ID"
