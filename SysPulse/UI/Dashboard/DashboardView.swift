@@ -54,27 +54,11 @@ struct DashboardView: View {
                 Section(L10n.tr("dashboard.section.performance", fallback: "Performance")) {
                     NavigationLink(value: DashboardDestination.cpu) {
                         HStack(spacing: 14) {
-                            Gauge(value: engine.cpu.totalUsage, in: 0...1) {
-                                Image(systemName: "cpu")
-                            } currentValueLabel: {
-                                Text(MetricFormatters.percent(engine.cpu.totalUsage, decimals: 1))
-                                    .monospacedDigit()
-                                    .minimumScaleFactor(0.55)
-                                    .lineLimit(1)
-                            }
-                            .gaugeStyle(.accessoryCircularCapacity)
-                            .tint(MetricTint.cpu(engine.cpu.totalUsage))
+                            CPUCircularGauge(usage: engine.cpu.totalUsage)
 
                             VStack(alignment: .leading, spacing: 3) {
-                                HStack {
-                                    Text(L10n.tr("cpu.title", fallback: "CPU"))
-                                        .font(.headline)
-                                    Spacer(minLength: 4)
-                                    Text(MetricFormatters.percent(engine.cpu.totalUsage, decimals: 1))
-                                        .font(.subheadline)
-                                        .monospacedDigit()
-                                        .foregroundStyle(.secondary)
-                                }
+                                Text(L10n.tr("cpu.usage_title", fallback: "CPU Usage"))
+                                    .font(.headline)
                                 Text(engine.cpu.topologyDescription)
                                     .font(.subheadline)
                                     .foregroundStyle(.secondary)
@@ -285,5 +269,30 @@ struct DashboardView: View {
                 }
             }
         }
+    }
+}
+
+struct CPUCircularGauge: View {
+    let usage: Double
+    var labelOverride: String? = nil
+
+    private var displayText: String {
+        labelOverride ?? MetricFormatters.percent(usage, decimals: 1)
+    }
+
+    var body: some View {
+        Gauge(value: min(max(usage, 0), 1), in: 0...1) {
+            Image(systemName: "cpu")
+        } currentValueLabel: {
+            Text(displayText)
+                .font(.caption.weight(.semibold))
+                .fontWidth(.condensed)
+                .monospacedDigit()
+                .lineLimit(1)
+                .allowsTightening(true)
+                .minimumScaleFactor(0.5)
+        }
+        .gaugeStyle(.accessoryCircularCapacity)
+        .tint(MetricTint.cpu(usage))
     }
 }

@@ -1,4 +1,6 @@
 import XCTest
+import SwiftUI
+import UIKit
 @testable import SysPulse
 
 final class TelemetryTests: XCTestCase {
@@ -140,9 +142,90 @@ final class TelemetryTests: XCTestCase {
         L10n.setLanguage(.simplifiedChinese)
         XCTAssertEqual(L10n.tr("tab.home", fallback: "Home"), "首页")
         XCTAssertEqual(L10n.tr("tab.about", fallback: "About"), "关于")
+        XCTAssertEqual(L10n.tr("cpu.usage_title", fallback: "CPU Usage"), "CPU 占用率")
 
         L10n.setLanguage(.english)
         XCTAssertEqual(L10n.tr("tab.home", fallback: "Home"), "Home")
         XCTAssertEqual(L10n.tr("tab.about", fallback: "About"), "About")
+        XCTAssertEqual(L10n.tr("cpu.usage_title", fallback: "CPU Usage"), "CPU Usage")
+    }
+
+    // MARK: - Native CPU Circular Gauge Anti-Truncation Verification (iOS 26 Simulator)
+
+    @MainActor
+    func testCPUCircularGaugeDoesNotTruncateDecimalPercentages() {
+        let img133 = renderGaugeRGBA(usage: 0.133, label: "13.3%")
+        let img138 = renderGaugeRGBA(usage: 0.133, label: "13.8%")
+        let img133X = renderGaugeRGBA(usage: 0.133, label: "13.3X")
+        XCTAssertGreaterThan(
+            differingPixelCount(img133, img138), 20,
+            "Decimal digit in 13.3% must render visibly without truncating to 13...."
+        )
+        XCTAssertGreaterThan(
+            differingPixelCount(img133, img133X), 20,
+            "Trailing percent sign in 13.3% must render visibly without ellipsis truncation"
+        )
+
+        let img994 = renderGaugeRGBA(usage: 0.994, label: "99.4%")
+        let img994X = renderGaugeRGBA(usage: 0.994, label: "99.4X")
+        XCTAssertGreaterThan(
+            differingPixelCount(img994, img994X), 20,
+            "Trailing percent sign in 99.4% must render visibly without ellipsis truncation"
+        )
+
+        let img100 = renderGaugeRGBA(usage: 1.0, label: "100.0%")
+        let img100X = renderGaugeRGBA(usage: 1.0, label: "100.0X")
+        XCTAssertGreaterThan(
+            differingPixelCount(img100, img100X), 20,
+            "Trailing percent sign in 100.0% must render visibly without ellipsis truncation"
+        )
+    }
+
+    @MainActor
+    private func renderGaugeRGBA(usage: Double, label: String) -> [UInt8] {
+        let view = CPUCircularGauge(usage: usage, labelOverride: label)
+            .frame(width: 80, height: 80)
+            .background(Color.white)
+            .environment(\.colorScheme, .light)
+        let renderer = ImageRenderer(content: view)
+        renderer.scale = 3.0
+        guard let cgImage = renderer.cgImage else {
+            XCTFail("Failed to render CPUCircularGauge for \(label)")
+            return []
+        }
+        let width = cgImage.width
+        let height = cgImage.height
+        var pixels = [UInt8](repeating: 0, count: width * height * 4)
+        let colorSpace = CGColorSpaceCreateDeviceRGB()
+        guard let context = CGContext(
+            data: &pixels,
+            width: width,
+            height: height,
+            bitsPerComponent: 8,
+            bytesPerRow: width * 4,
+            space: colorSpace,
+            bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue
+        ) else {
+            XCTFail("Failed to create bitmap context")
+            return []
+        }
+        context.draw(cgImage, in: CGRect(x: 0, y: 0, width: width, height: height))
+        return pixels
+    }
+
+    private func differingPixelCount(_ lhs: [UInt8], _ rhs: [UInt8]) -> Int {
+        guard lhs.count == rhs.count, !lhs.isEmpty else { return -1 }
+        var count = 0
+        var i = 0
+        while i + 3 < lhs.count {
+            let dr = abs(Int(lhs[i]) - Int(rhs[i]))
+            let dg = abs(Int(lhs[i + 1]) - Int(rhs[i + 1]))
+            let db = abs(Int(lhs[i + 2]) - Int(rhs[i + 2]))
+            if dr + dg + db > 30 {
+                count += 1
+            }
+            i += 4
+        }
+        return count
     }
 }

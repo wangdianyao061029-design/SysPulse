@@ -199,6 +199,12 @@
         "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "%d 物理核心" } }
       }
     },
+    "cpu.usage_title" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "CPU Usage" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "CPU 占用率" } }
+      }
+    },
     "cpu.usage_total" : {
       "localizations" : {
         "en" : { "stringUnit" : { "state" : "translated", "value" : "Total Usage" } },

@@ -51,16 +51,7 @@ struct CPUDetailView: View {
             // 2. Hero Overview & Breakdown Section
             Section {
                 HStack(spacing: 16) {
-                    Gauge(value: cpu.totalUsage, in: 0...1) {
-                        Image(systemName: "cpu")
-                    } currentValueLabel: {
-                        Text(MetricFormatters.percent(cpu.totalUsage, decimals: 1))
-                            .monospacedDigit()
-                            .minimumScaleFactor(0.55)
-                            .lineLimit(1)
-                    }
-                    .gaugeStyle(.accessoryCircularCapacity)
-                    .tint(tint)
+                    CPUCircularGauge(usage: cpu.totalUsage)
 
                     VStack(alignment: .leading, spacing: 4) {
                         Text(L10n.tr("cpu.usage_total", fallback: "Total Usage"))
@@ -155,7 +146,7 @@ struct CPUDetailView: View {
                 .padding(.vertical, 4)
             }
         }
-        .navigationTitle(L10n.tr("cpu.title", fallback: "CPU"))
+        .navigationTitle(L10n.tr("cpu.usage_title", fallback: "CPU Usage"))
         .navigationBarTitleDisplayMode(.inline)
     }
 }
