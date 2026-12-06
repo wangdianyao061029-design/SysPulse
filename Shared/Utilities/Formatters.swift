@@ -92,7 +92,7 @@ enum MetricFormatters {
         let formatter = DateFormatter()
         formatter.dateStyle = .medium
         formatter.timeStyle = .short
-        formatter.locale = Locale.current
+        formatter.locale = L10n.currentLocale
         return formatter.string(from: date)
     }
 

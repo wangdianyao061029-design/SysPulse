@@ -8,11 +8,11 @@ enum DashboardDestination: Hashable {
     case thermal
     case network
     case device
-    case settings
 }
 
 struct DashboardView: View {
     let engine: SystemTelemetryEngine
+    @State private var showQuickSettings = false
 
     private let twoColumns = [
         GridItem(.flexible(), spacing: 12),
@@ -20,6 +20,8 @@ struct DashboardView: View {
     ]
 
     var body: some View {
+        let _ = engine.appLanguage
+
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 14) {
@@ -100,11 +102,17 @@ struct DashboardView: View {
                 }
 
                 ToolbarItem(placement: .topBarTrailing) {
-                    NavigationLink(value: DashboardDestination.settings) {
+                    Button {
+                        showQuickSettings.toggle()
+                    } label: {
                         Image(systemName: "gearshape")
                             .font(.body.weight(.medium))
                     }
-                    .accessibilityLabel(L10n.tr("settings.title", fallback: "Settings"))
+                    .accessibilityLabel(L10n.tr("quick_settings.title", fallback: "Quick Settings"))
+                    .popover(isPresented: $showQuickSettings, attachmentAnchor: .rect(.bounds), arrowEdge: .top) {
+                        QuickSettingsPopoverView(engine: engine)
+                            .presentationCompactAdaptation(.popover)
+                    }
                 }
             }
             .navigationDestination(for: DashboardDestination.self) { destination in
@@ -121,8 +129,6 @@ struct DashboardView: View {
                     NetworkDetailView(engine: engine)
                 case .device:
                     DeviceDetailView(engine: engine)
-                case .settings:
-                    SettingsView(engine: engine)
                 }
             }
         }

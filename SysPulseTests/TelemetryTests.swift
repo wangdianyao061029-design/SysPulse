@@ -120,4 +120,29 @@ final class TelemetryTests: XCTestCase {
         XCTAssertEqual(loaded?.thermalLevel, snapshot.thermalLevel)
         XCTAssertEqual(loaded?.memoryTotalBytes, snapshot.memoryTotalBytes)
     }
+
+    // MARK: - In-App Language Persistence & Runtime Switching
+
+    func testAppLanguagePersistenceAndLiveL10nSwitch() {
+        let suite = "com.syspulse.tests.lang.\(UUID().uuidString)"
+        let store = SharedSnapshotStore(suiteName: suite)
+        defer { UserDefaults(suiteName: suite)?.removePersistentDomain(forName: suite) }
+
+        let originalLanguage = L10n.activeLanguage
+        defer { L10n.setLanguage(originalLanguage) }
+
+        store.saveAppLanguage(.english)
+        XCTAssertEqual(store.loadAppLanguage(), .english)
+
+        store.saveAppLanguage(.simplifiedChinese)
+        XCTAssertEqual(store.loadAppLanguage(), .simplifiedChinese)
+
+        L10n.setLanguage(.simplifiedChinese)
+        XCTAssertEqual(L10n.tr("tab.home", fallback: "Home"), "首页")
+        XCTAssertEqual(L10n.tr("tab.about", fallback: "About"), "关于")
+
+        L10n.setLanguage(.english)
+        XCTAssertEqual(L10n.tr("tab.home", fallback: "Home"), "Home")
+        XCTAssertEqual(L10n.tr("tab.about", fallback: "About"), "About")
+    }
 }

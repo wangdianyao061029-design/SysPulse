@@ -29,6 +29,7 @@ final class SharedSnapshotStore: @unchecked Sendable {
         static let todayTraffic = "syspulse.network.todayTraffic.v1"
         static let refreshInterval = "syspulse.settings.refreshInterval.v1"
         static let speedUnit = "syspulse.settings.speedUnit.v1"
+        static let appLanguage = "syspulse.settings.appLanguage.v1"
     }
 
     init(suiteName: String? = AppGroupConfig.suiteName) {
@@ -106,6 +107,18 @@ final class SharedSnapshotStore: @unchecked Sendable {
 
     func saveSpeedUnit(_ unit: SpeedUnitPreference) {
         defaults.set(unit.rawValue, forKey: Keys.speedUnit)
+    }
+
+    func loadAppLanguage() -> AppLanguage {
+        if let raw = defaults.string(forKey: Keys.appLanguage),
+           let language = AppLanguage(rawValue: raw) {
+            return language
+        }
+        return AppLanguage.systemDefault
+    }
+
+    func saveAppLanguage(_ language: AppLanguage) {
+        defaults.set(language.rawValue, forKey: Keys.appLanguage)
     }
 
     // MARK: - Helpers

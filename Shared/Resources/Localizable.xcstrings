@@ -1,6 +1,54 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "about.app_info_card" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "App Info" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "应用版本" } }
+      }
+    },
+    "about.current_version" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Current Version" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "当前版本" } }
+      }
+    },
+    "about.language" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Language" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "语言" } }
+      }
+    },
+    "about.language_desc" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Switch display language immediately without restarting the app." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "选择应用界面语言，切换后立即生效，无需重启应用。" } }
+      }
+    },
+    "about.privacy_policy" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Privacy Policy" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "隐私政策" } }
+      }
+    },
+    "about.section.application" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Application" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "应用程序" } }
+      }
+    },
+    "about.section.customization" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Customization" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "自定义" } }
+      }
+    },
+    "about.title" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "About" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "关于" } }
+      }
+    },
     "app.name" : {
       "localizations" : {
         "en" : { "stringUnit" : { "state" : "translated", "value" : "SysPulse" } },
@@ -487,6 +535,60 @@
         "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "通过系统网卡字节计数器（getifaddrs）被动统计，无需定位权限且不主动发包。" } }
       }
     },
+    "privacy.sec1.body" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "SysPulse does not collect, track, log, transmit, or share any personal data, device identifiers, diagnostics, or usage analytics. There are no ads and no third-party tracking SDKs." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "SysPulse（系统脉搏）不收集、不追踪、不上传、不共享任何个人身份信息、设备唯一标识符或使用分析数据。应用内无任何广告与第三方统计 SDK。" } }
+      }
+    },
+    "privacy.sec1.title" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "1. Zero Data Collection" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "1. 零数据收集承诺" } }
+      }
+    },
+    "privacy.sec2.body" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "CPU core load, memory distribution, storage capacity, thermal state, uptime, and network interface counters are read strictly on-device using Apple's public Darwin, Mach, Foundation, and Network APIs. All metrics are computed locally and never leave your iPhone." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "CPU 核心负载、内存构成、储存容量、发热状态、开机时长与实时网速均仅在设备本地通过苹果公开的 Darwin、Mach、Foundation 与 Network 接口计算，所有数据仅用于本机展示，绝不离开你的设备。" } }
+      }
+    },
+    "privacy.sec2.title" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "2. On-Device Hardware Telemetry" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "2. 本地公开接口硬件监控" } }
+      }
+    },
+    "privacy.sec3.body" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "SysPulse requires zero sensitive permissions (no Location, Contacts, Photos, or Local Network scanning). Only your preferences (refresh interval, speed unit, language) and daily traffic counters are stored locally in UserDefaults / App Group, and are removed when you uninstall the app." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "本应用不申请定位、通讯录、相册或局域网扫描等敏感权限。仅在本地 UserDefaults / App Group 中保存刷新频率、网速单位、界面语言偏好及当日流量统计，卸载应用后将全部自动清除。" } }
+      }
+    },
+    "privacy.sec3.title" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "3. Permissions & Local Preferences" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "3. 权限与本地存储说明" } }
+      }
+    },
+    "privacy.title" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Privacy Policy" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "隐私政策" } }
+      }
+    },
+    "privacy.updated" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Effective: 2026 · 100% On-Device" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "生效日期：2026 · 纯本地离线运行" } }
+      }
+    },
+    "quick_settings.title" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Quick Settings" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "快捷设置" } }
+      }
+    },
     "settings.about_section" : {
       "localizations" : {
         "en" : { "stringUnit" : { "state" : "translated", "value" : "About & Compliance" } },
@@ -671,6 +773,18 @@
       "localizations" : {
         "en" : { "stringUnit" : { "state" : "translated", "value" : "Used Space" } },
         "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "已用空间" } }
+      }
+    },
+    "tab.about" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "About" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "关于" } }
+      }
+    },
+    "tab.home" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Home" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "首页" } }
       }
     },
     "thermal.critical" : {

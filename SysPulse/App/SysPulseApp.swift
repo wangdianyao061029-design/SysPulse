@@ -7,7 +7,7 @@ struct SysPulseApp: App {
 
     var body: some Scene {
         WindowGroup {
-            DashboardView(engine: engine)
+            MainTabView(engine: engine)
                 .onAppear {
                     engine.start()
                 }

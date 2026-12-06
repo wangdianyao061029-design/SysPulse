@@ -47,6 +47,14 @@ final class SystemTelemetryEngine {
         }
     }
 
+    var appLanguage: AppLanguage {
+        didSet {
+            store.saveAppLanguage(appLanguage)
+            L10n.setLanguage(appLanguage)
+            store.reloadWidgets()
+        }
+    }
+
     // MARK: - Private Services
     @ObservationIgnored private let cpuMonitor = CPUMonitor()
     @ObservationIgnored private let memoryMonitor = MemoryMonitor()
@@ -62,6 +70,9 @@ final class SystemTelemetryEngine {
         self.networkMonitor = NetworkMonitor(store: store)
         self.refreshInterval = store.loadRefreshInterval()
         self.speedUnit = store.loadSpeedUnit()
+        let savedLanguage = store.loadAppLanguage()
+        self.appLanguage = savedLanguage
+        L10n.setLanguage(savedLanguage)
 
         let initialThermal = ThermalMonitor.currentLevel()
         self.thermalLevel = initialThermal

@@ -35,6 +35,31 @@ enum SpeedUnitPreference: String, CaseIterable, Identifiable, Codable, Sendable 
     }
 }
 
+enum AppLanguage: String, CaseIterable, Identifiable, Codable, Sendable {
+    case simplifiedChinese = "zh-Hans"
+    case english = "en"
+
+    var id: String { rawValue }
+
+    var displayName: String {
+        switch self {
+        case .simplifiedChinese:
+            return "简体中文"
+        case .english:
+            return "English"
+        }
+    }
+
+    var locale: Locale {
+        Locale(identifier: rawValue)
+    }
+
+    static var systemDefault: AppLanguage {
+        let preferred = Locale.preferredLanguages.first?.lowercased() ?? "en"
+        return preferred.hasPrefix("zh") ? .simplifiedChinese : .english
+    }
+}
+
 // MARK: - CPU
 
 enum CoreKind: String, Codable, Sendable {
