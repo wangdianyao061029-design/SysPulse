@@ -1,6 +1,8 @@
 import XCTest
 import SwiftUI
 import UIKit
+import AVFoundation
+import CoreMedia
 @testable import SysPulse
 
 final class TelemetryTests: XCTestCase {
@@ -143,20 +145,41 @@ final class TelemetryTests: XCTestCase {
         XCTAssertEqual(L10n.tr("tab.home", fallback: "Home"), "首页")
         XCTAssertEqual(L10n.tr("tab.about", fallback: "About"), "关于")
         XCTAssertEqual(L10n.tr("cpu.usage_title", fallback: "CPU Usage"), "CPU 占用率")
+        XCTAssertEqual(L10n.tr("floating.section.title", fallback: "Global Floating Window"), "全局悬浮窗")
 
         L10n.setLanguage(.english)
         XCTAssertEqual(L10n.tr("tab.home", fallback: "Home"), "Home")
         XCTAssertEqual(L10n.tr("tab.about", fallback: "About"), "About")
         XCTAssertEqual(L10n.tr("cpu.usage_title", fallback: "CPU Usage"), "CPU Usage")
+        XCTAssertEqual(L10n.tr("floating.section.title", fallback: "Global Floating Window"), "Global Floating Window")
     }
 
-    // MARK: - Native CPU Circular Gauge Anti-Truncation Verification (iOS 26 Simulator)
+    // MARK: - Floating Window Metrics Persistence
+
+    func testFloatingMetricsPersistenceRoundTripAndNonEmptyGuard() {
+        let suite = "com.syspulse.tests.floating.\(UUID().uuidString)"
+        let store = SharedSnapshotStore(suiteName: suite)
+        defer { UserDefaults(suiteName: suite)?.removePersistentDomain(forName: suite) }
+
+        XCTAssertEqual(store.loadFloatingMetrics(), FloatingMetricItem.defaultSelection)
+
+        store.saveFloatingMetrics([.uptime, .cpu, .storage])
+        // Always preserved in canonical display order
+        XCTAssertEqual(store.loadFloatingMetrics(), [.cpu, .storage, .uptime])
+
+        // Empty save falls back safely to defaults
+        store.saveFloatingMetrics([])
+        XCTAssertEqual(store.loadFloatingMetrics(), FloatingMetricItem.defaultSelection)
+    }
+
+    // MARK: - Native CPU & Memory Circular Gauge Anti-Truncation Verification (iOS 26 Simulator)
 
     @MainActor
-    func testCPUCircularGaugeDoesNotTruncateDecimalPercentages() {
-        let img133 = renderGaugeRGBA(usage: 0.133, label: "13.3%")
-        let img138 = renderGaugeRGBA(usage: 0.133, label: "13.8%")
-        let img133X = renderGaugeRGBA(usage: 0.133, label: "13.3X")
+    func testPercentageCircularGaugeDoesNotTruncateDecimalPercentages() {
+        // CPU Gauge cases
+        let img133 = renderGaugeRGBA(usage: 0.133, tint: .blue, symbol: "cpu", label: "13.3%")
+        let img138 = renderGaugeRGBA(usage: 0.133, tint: .blue, symbol: "cpu", label: "13.8%")
+        let img133X = renderGaugeRGBA(usage: 0.133, tint: .blue, symbol: "cpu", label: "13.3X")
         XCTAssertGreaterThan(
             differingPixelCount(img133, img138), 20,
             "Decimal digit in 13.3% must render visibly without truncating to 13...."
@@ -166,31 +189,152 @@ final class TelemetryTests: XCTestCase {
             "Trailing percent sign in 13.3% must render visibly without ellipsis truncation"
         )
 
-        let img994 = renderGaugeRGBA(usage: 0.994, label: "99.4%")
-        let img994X = renderGaugeRGBA(usage: 0.994, label: "99.4X")
+        // Memory Gauge cases
+        let img694 = renderGaugeRGBA(usage: 0.694, tint: .indigo, symbol: "memorychip", label: "69.4%")
+        let img699 = renderGaugeRGBA(usage: 0.694, tint: .indigo, symbol: "memorychip", label: "69.9%")
+        let img694X = renderGaugeRGBA(usage: 0.694, tint: .indigo, symbol: "memorychip", label: "69.4X")
         XCTAssertGreaterThan(
-            differingPixelCount(img994, img994X), 20,
-            "Trailing percent sign in 99.4% must render visibly without ellipsis truncation"
+            differingPixelCount(img694, img699), 20,
+            "Decimal digit in Memory 69.4% must render visibly without truncating"
+        )
+        XCTAssertGreaterThan(
+            differingPixelCount(img694, img694X), 20,
+            "Trailing percent sign in Memory 69.4% must render visibly without ellipsis truncation"
         )
 
-        let img100 = renderGaugeRGBA(usage: 1.0, label: "100.0%")
-        let img100X = renderGaugeRGBA(usage: 1.0, label: "100.0X")
+        // Worst-case 6-character 100.0%
+        let img100 = renderGaugeRGBA(usage: 1.0, tint: .red, symbol: "memorychip", label: "100.0%")
+        let img100X = renderGaugeRGBA(usage: 1.0, tint: .red, symbol: "memorychip", label: "100.0X")
         XCTAssertGreaterThan(
             differingPixelCount(img100, img100X), 20,
             "Trailing percent sign in 100.0% must render visibly without ellipsis truncation"
         )
     }
 
+    // MARK: - PiP Floating Window Frame & Silent Keep-Alive Verification
+
     @MainActor
-    private func renderGaugeRGBA(usage: Double, label: String) -> [UInt8] {
-        let view = CPUCircularGauge(usage: usage, labelOverride: label)
-            .frame(width: 80, height: 80)
-            .background(Color.white)
-            .environment(\.colorScheme, .light)
+    func testFloatingSampleBufferConverterRendersAllModes() {
+        let sampleCPU = CPUMetrics(
+            totalUsage: 0.246,
+            userUsage: 0.182,
+            systemUsage: 0.064,
+            idleUsage: 0.754,
+            cores: [],
+            performanceCoreCount: 2,
+            efficiencyCoreCount: 4
+        )
+        let sampleMem = MemoryMetrics(
+            totalBytes: 8_020_000_000,
+            usedBytes: 5_565_000_000,
+            activeBytes: 2_600_000_000,
+            wiredBytes: 1_500_000_000,
+            compressedBytes: 1_465_000_000,
+            inactiveBytes: 1_800_000_000,
+            freeBytes: 655_000_000,
+            appAvailableBytes: 2_400_000_000
+        )
+        let sampleStorage = StorageMetrics(
+            totalBytes: 256_000_000_000,
+            usedBytes: 163_840_000_000,
+            availableImportantBytes: 92_160_000_000,
+            availableImmediateBytes: 80_000_000_000,
+            purgeableBytes: 12_160_000_000
+        )
+        let sampleNet = NetworkMetrics(
+            downloadBytesPerSec: 1_940_000,
+            uploadBytesPerSec: 256_000,
+            interfaceType: .wifi,
+            wifiReceivedSinceBoot: 5_000_000_000,
+            wifiSentSinceBoot: 900_000_000,
+            cellularReceivedSinceBoot: 0,
+            cellularSentSinceBoot: 0,
+            todayDownloadBytes: 1_250_000_000,
+            todayUploadBytes: 185_000_000
+        )
+
+        let globalConfigs: [[FloatingMetricItem]] = [
+            [.cpu],
+            FloatingMetricItem.defaultSelection,
+            FloatingMetricItem.allCases
+        ]
+
+        for metrics in globalConfigs {
+            let snap = FloatingOverlaySnapshot(
+                mode: .global,
+                selectedGlobalMetrics: metrics,
+                cpu: sampleCPU,
+                memory: sampleMem,
+                storage: sampleStorage,
+                thermalLevel: .nominal,
+                network: sampleNet,
+                device: .placeholder
+            )
+            verifyValidSampleBuffer(for: snap)
+        }
+
+        for mode in FloatingOverlayMode.allCases where mode != .global {
+            let snap = FloatingOverlaySnapshot(
+                mode: mode,
+                cpu: sampleCPU,
+                memory: sampleMem,
+                storage: sampleStorage,
+                thermalLevel: .fair,
+                network: sampleNet,
+                device: .placeholder
+            )
+            verifyValidSampleBuffer(for: snap)
+        }
+    }
+
+    @MainActor
+    private func verifyValidSampleBuffer(for snapshot: FloatingOverlaySnapshot) {
+        guard let output = FloatingSampleBufferConverter.makeSampleBuffer(from: snapshot) else {
+            XCTFail("Expected non-nil CMSampleBuffer for mode \(snapshot.mode)")
+            return
+        }
+        XCTAssertTrue(CMSampleBufferIsValid(output.buffer))
+        XCTAssertTrue(CMSampleBufferDataIsReady(output.buffer))
+        XCTAssertEqual(Int(output.pixelSize.width) % 2, 0)
+        XCTAssertEqual(Int(output.pixelSize.height) % 2, 0)
+        XCTAssertGreaterThan(output.pixelSize.width, 300)
+        XCTAssertGreaterThan(output.pixelSize.height, 100)
+
+        if let attachments = CMSampleBufferGetSampleAttachmentsArray(output.buffer, createIfNecessary: false),
+           CFArrayGetCount(attachments) > 0,
+           let rawDict = CFArrayGetValueAtIndex(attachments, 0) {
+            let dict = unsafeBitCast(rawDict, to: CFDictionary.self)
+            let key = Unmanaged.passUnretained(kCMSampleAttachmentKey_DisplayImmediately).toOpaque()
+            XCTAssertNotNil(CFDictionaryGetValue(dict, key))
+        } else {
+            XCTFail("Missing DisplayImmediately attachment on CMSampleBuffer")
+        }
+    }
+
+    func testSilentWAVFactoryProducesPlayableAudioData() throws {
+        let wav = SilentAudioFactory.makeSilentWAVData()
+        XCTAssertEqual(wav.count, 44 + 16_000)
+        XCTAssertEqual(String(decoding: wav.prefix(4), as: UTF8.self), "RIFF")
+        XCTAssertEqual(String(decoding: wav[8..<12], as: UTF8.self), "WAVE")
+        let player = try AVAudioPlayer(data: wav)
+        XCTAssertEqual(player.duration, 1.0, accuracy: 0.05)
+    }
+
+    @MainActor
+    private func renderGaugeRGBA(usage: Double, tint: Color, symbol: String, label: String) -> [UInt8] {
+        let view = PercentageCircularGauge(
+            usage: usage,
+            tint: tint,
+            systemImage: symbol,
+            labelOverride: label
+        )
+        .frame(width: 80, height: 80)
+        .background(Color.white)
+        .environment(\.colorScheme, .light)
         let renderer = ImageRenderer(content: view)
         renderer.scale = 3.0
         guard let cgImage = renderer.cgImage else {
-            XCTFail("Failed to render CPUCircularGauge for \(label)")
+            XCTFail("Failed to render PercentageCircularGauge for \(label)")
             return []
         }
         let width = cgImage.width

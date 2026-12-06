@@ -51,7 +51,11 @@ struct CPUDetailView: View {
             // 2. Hero Overview & Breakdown Section
             Section {
                 HStack(spacing: 16) {
-                    CPUCircularGauge(usage: cpu.totalUsage)
+                    PercentageCircularGauge(
+                        usage: cpu.totalUsage,
+                        tint: tint,
+                        systemImage: "cpu"
+                    )
 
                     VStack(alignment: .leading, spacing: 4) {
                         Text(L10n.tr("cpu.usage_total", fallback: "Total Usage"))

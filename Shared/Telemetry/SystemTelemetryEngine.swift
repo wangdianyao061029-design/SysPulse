@@ -44,6 +44,7 @@ final class SystemTelemetryEngine {
     var speedUnit: SpeedUnitPreference {
         didSet {
             store.saveSpeedUnit(speedUnit)
+            onMetricsUpdated?()
         }
     }
 
@@ -52,8 +53,12 @@ final class SystemTelemetryEngine {
             store.saveAppLanguage(appLanguage)
             L10n.setLanguage(appLanguage)
             store.reloadWidgets()
+            onMetricsUpdated?()
         }
     }
+
+    // MARK: - Live Update Hook (used by Floating Window PiP)
+    @ObservationIgnored var onMetricsUpdated: (() -> Void)?
 
     // MARK: - Private Services
     @ObservationIgnored private let cpuMonitor = CPUMonitor()
@@ -200,6 +205,8 @@ final class SystemTelemetryEngine {
         if reloadWidget || tickCount % 10 == 0 {
             persistWidgetSnapshot(reloadWidget: reloadWidget)
         }
+
+        onMetricsUpdated?()
     }
 
     private func persistWidgetSnapshot(reloadWidget: Bool) {

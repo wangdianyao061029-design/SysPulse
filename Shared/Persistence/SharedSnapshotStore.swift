@@ -30,6 +30,7 @@ final class SharedSnapshotStore: @unchecked Sendable {
         static let refreshInterval = "syspulse.settings.refreshInterval.v1"
         static let speedUnit = "syspulse.settings.speedUnit.v1"
         static let appLanguage = "syspulse.settings.appLanguage.v1"
+        static let floatingMetrics = "syspulse.floating.metrics.v1"
     }
 
     init(suiteName: String? = AppGroupConfig.suiteName) {
@@ -119,6 +120,20 @@ final class SharedSnapshotStore: @unchecked Sendable {
 
     func saveAppLanguage(_ language: AppLanguage) {
         defaults.set(language.rawValue, forKey: Keys.appLanguage)
+    }
+
+    func loadFloatingMetrics() -> [FloatingMetricItem] {
+        guard let rawValues = defaults.stringArray(forKey: Keys.floatingMetrics) else {
+            return FloatingMetricItem.defaultSelection
+        }
+        let ordered = FloatingMetricItem.allCases.filter { rawValues.contains($0.rawValue) }
+        return ordered.isEmpty ? FloatingMetricItem.defaultSelection : ordered
+    }
+
+    func saveFloatingMetrics(_ items: [FloatingMetricItem]) {
+        let sanitized = items.isEmpty ? FloatingMetricItem.defaultSelection : items
+        let ordered = FloatingMetricItem.allCases.filter { sanitized.contains($0) }
+        defaults.set(ordered.map(\.rawValue), forKey: Keys.floatingMetrics)
     }
 
     // MARK: - Helpers

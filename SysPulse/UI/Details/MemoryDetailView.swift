@@ -13,14 +13,11 @@ struct MemoryDetailView: View {
             // Overview Section
             Section {
                 HStack(spacing: 16) {
-                    Gauge(value: mem.usageRatio, in: 0...1) {
-                        Image(systemName: "memorychip")
-                    } currentValueLabel: {
-                        Text(MetricFormatters.percent(mem.usageRatio, decimals: 0))
-                            .monospacedDigit()
-                    }
-                    .gaugeStyle(.accessoryCircularCapacity)
-                    .tint(tint)
+                    PercentageCircularGauge(
+                        usage: mem.usageRatio,
+                        tint: tint,
+                        systemImage: "memorychip"
+                    )
 
                     VStack(alignment: .leading, spacing: 4) {
                         Text(L10n.tr("memory.used_percent", fallback: "Memory Usage"))

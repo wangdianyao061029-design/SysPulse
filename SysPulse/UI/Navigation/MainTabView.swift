@@ -7,6 +7,7 @@ enum AppTab: Hashable {
 
 struct MainTabView: View {
     let engine: SystemTelemetryEngine
+    let floatingManager: FloatingWindowManager
     @State private var selectedTab: AppTab = .home
 
     var body: some View {
@@ -18,7 +19,7 @@ struct MainTabView: View {
                 systemImage: "waveform.path.ecg",
                 value: AppTab.home
             ) {
-                DashboardView(engine: engine)
+                DashboardView(engine: engine, floatingManager: floatingManager)
             }
 
             Tab(
@@ -31,5 +32,15 @@ struct MainTabView: View {
         }
         .tabBarMinimizeBehavior(.automatic)
         .environment(\.locale, engine.appLanguage.locale)
+        .background(alignment: .bottomLeading) {
+            // Keeps AVSampleBufferDisplayLayer attached to an active UIWindow so PiP can launch immediately.
+            PiPSampleBufferHostView(displayLayer: floatingManager.displayLayer) {
+                floatingManager.prepareHostLayerIfNeeded(engine: engine)
+            }
+            .frame(width: 16, height: 9)
+            .opacity(0.01)
+            .allowsHitTesting(false)
+            .accessibilityHidden(true)
+        }
     }
 }

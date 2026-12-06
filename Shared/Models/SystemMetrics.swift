@@ -60,6 +60,105 @@ enum AppLanguage: String, CaseIterable, Identifiable, Codable, Sendable {
     }
 }
 
+// MARK: - Floating Window (Picture-in-Picture)
+
+enum FloatingOverlayMode: String, CaseIterable, Identifiable, Codable, Sendable {
+    case global
+    case device
+    case performance
+    case storage
+    case thermal
+    case network
+
+    var id: String { rawValue }
+
+    var title: String {
+        switch self {
+        case .global:
+            return L10n.tr("floating.mode.global", fallback: "Global Overview")
+        case .device:
+            return L10n.tr("floating.mode.device", fallback: "Device & Uptime")
+        case .performance:
+            return L10n.tr("floating.mode.performance", fallback: "Performance")
+        case .storage:
+            return L10n.tr("floating.mode.storage", fallback: "Storage")
+        case .thermal:
+            return L10n.tr("floating.mode.thermal", fallback: "Thermal State")
+        case .network:
+            return L10n.tr("floating.mode.network", fallback: "Network Speed")
+        }
+    }
+
+    var symbolName: String {
+        switch self {
+        case .global: return "pip"
+        case .device: return "iphone"
+        case .performance: return "cpu"
+        case .storage: return "internaldrive"
+        case .thermal: return "thermometer.medium"
+        case .network: return "network"
+        }
+    }
+}
+
+enum FloatingMetricItem: String, CaseIterable, Identifiable, Codable, Sendable {
+    case cpu
+    case memory
+    case network
+    case thermal
+    case storage
+    case uptime
+
+    var id: String { rawValue }
+
+    static let defaultSelection: [FloatingMetricItem] = [.cpu, .memory, .network, .thermal]
+
+    var title: String {
+        switch self {
+        case .cpu:
+            return L10n.tr("cpu.usage_title", fallback: "CPU Usage")
+        case .memory:
+            return L10n.tr("memory.title", fallback: "Memory")
+        case .network:
+            return L10n.tr("network.title", fallback: "Network Speed")
+        case .thermal:
+            return L10n.tr("thermal.title", fallback: "Thermal State")
+        case .storage:
+            return L10n.tr("storage.title", fallback: "Storage")
+        case .uptime:
+            return L10n.tr("device.uptime", fallback: "Uptime")
+        }
+    }
+
+    var shortTitle: String {
+        switch self {
+        case .cpu:
+            return L10n.tr("floating.metric.cpu_short", fallback: "CPU")
+        case .memory:
+            return L10n.tr("floating.metric.memory_short", fallback: "RAM")
+        case .network:
+            return L10n.tr("floating.metric.network_short", fallback: "NET")
+        case .thermal:
+            return L10n.tr("floating.metric.thermal_short", fallback: "Thermal")
+        case .storage:
+            return L10n.tr("floating.metric.storage_short", fallback: "Storage")
+        case .uptime:
+            return L10n.tr("floating.metric.uptime_short", fallback: "Uptime")
+        }
+    }
+
+    var symbolName: String {
+        switch self {
+        case .cpu: return "cpu"
+        case .memory: return "memorychip"
+        case .network: return "arrow.up.arrow.down"
+        case .thermal: return "thermometer.medium"
+        case .storage: return "internaldrive"
+        case .uptime: return "clock"
+        }
+    }
+}
+
 // MARK: - CPU
 
 enum CoreKind: String, Codable, Sendable {

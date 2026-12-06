@@ -373,6 +373,162 @@
         "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "开机与运行时长" } }
       }
     },
+    "floating.button.close_short" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Close" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "关闭悬浮" } }
+      }
+    },
+    "floating.button.open_short" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Float" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "悬浮窗" } }
+      }
+    },
+    "floating.customize.footer" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "At least one metric must remain selected. Changes take effect immediately on the active floating window." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "至少保留 1 项指标；修改后若悬浮窗已开启，将立即实时生效。" } }
+      }
+    },
+    "floating.customize.header" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Select Metrics for Global Floating Window" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "选择全局悬浮窗显示的指标" } }
+      }
+    },
+    "floating.customize.title" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Displayed Metrics" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "全局浮窗显示内容" } }
+      }
+    },
+    "floating.error.pip_disabled" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Unable to start floating window. Check Settings > General > Picture in Picture." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "未能启动悬浮窗，请前往「设置 > 通用 > 画中画」确认已开启相关权限。" } }
+      }
+    },
+    "floating.error.unavailable" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Floating window controller is not ready yet. Please try again." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "悬浮窗控制器尚未就绪，请稍后再试。" } }
+      }
+    },
+    "floating.error.unsupported" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Picture in Picture is not supported on this device." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "当前设备不支持系统画中画悬浮窗。" } }
+      }
+    },
+    "floating.global.capabilities" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Can display live CPU usage, memory, network speed, thermal state, storage, and uptime." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "可实时显示：CPU 占用率、内存占用、实时网速、发热状态、储存空间与连续运行时长" } }
+      }
+    },
+    "floating.global.start" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Show Global Floating Window" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "开启全局悬浮窗" } }
+      }
+    },
+    "floating.global.stop" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Close Global Floating Window" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "关闭全局悬浮窗" } }
+      }
+    },
+    "floating.metric.cpu_short" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "CPU" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "CPU" } }
+      }
+    },
+    "floating.metric.memory_short" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "RAM" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "内存" } }
+      }
+    },
+    "floating.metric.network_short" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "NET" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "网速" } }
+      }
+    },
+    "floating.metric.storage_short" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Storage" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "储存" } }
+      }
+    },
+    "floating.metric.thermal_short" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Thermal" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "发热" } }
+      }
+    },
+    "floating.metric.uptime_short" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Uptime" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "运行" } }
+      }
+    },
+    "floating.mode.device" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Device & Uptime" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "设备与运行" } }
+      }
+    },
+    "floating.mode.global" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Global Overview" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "全局悬浮监控" } }
+      }
+    },
+    "floating.mode.network" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Network Speed" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "网速监控" } }
+      }
+    },
+    "floating.mode.performance" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Performance" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "核心性能" } }
+      }
+    },
+    "floating.mode.storage" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Storage" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "储存空间" } }
+      }
+    },
+    "floating.mode.thermal" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Thermal State" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "发热状态" } }
+      }
+    },
+    "floating.section.footer" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Powered by system Picture in Picture. Floats over Home Screen and other apps without interrupting audio; tapping another module switches content in place." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "基于系统原生画中画，切至桌面或其他 App 时仍可自由拖动悬浮显示且不打断音乐或视频声音；点击其他模块按钮可原地切换内容。" } }
+      }
+    },
+    "floating.section.title" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Global Floating Window" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "全局悬浮窗" } }
+      }
+    },
+    "floating.status.active" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Currently Floating" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "当前悬浮中" } }
+      }
+    },
     "memory.active" : {
       "localizations" : {
         "en" : { "stringUnit" : { "state" : "translated", "value" : "Active" } },

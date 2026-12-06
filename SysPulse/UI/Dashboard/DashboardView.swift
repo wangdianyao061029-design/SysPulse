@@ -8,11 +8,14 @@ enum DashboardDestination: Hashable {
     case thermal
     case network
     case device
+    case floatingSettings
 }
 
 struct DashboardView: View {
     let engine: SystemTelemetryEngine
+    let floatingManager: FloatingWindowManager
     @State private var showQuickSettings = false
+    @State private var globalFloatingHaptic = 0
 
     var body: some View {
         let _ = engine.appLanguage
@@ -48,13 +51,24 @@ struct DashboardView: View {
                         L10n.tr("device.process_node", fallback: "Process Node"),
                         value: engine.device.spec.processNode
                     )
+                } header: {
+                    ModuleSectionHeader(
+                        title: L10n.tr("device.system_section", fallback: "Device & System"),
+                        mode: .device,
+                        engine: engine,
+                        floatingManager: floatingManager
+                    )
                 }
 
-                // 2. Performance (CPU & Memory)
-                Section(L10n.tr("dashboard.section.performance", fallback: "Performance")) {
+                // 2. Performance (CPU & Memory, both 1-decimal circular gauges)
+                Section {
                     NavigationLink(value: DashboardDestination.cpu) {
                         HStack(spacing: 14) {
-                            CPUCircularGauge(usage: engine.cpu.totalUsage)
+                            PercentageCircularGauge(
+                                usage: engine.cpu.totalUsage,
+                                tint: MetricTint.cpu(engine.cpu.totalUsage),
+                                systemImage: "cpu"
+                            )
 
                             VStack(alignment: .leading, spacing: 3) {
                                 Text(L10n.tr("cpu.usage_title", fallback: "CPU Usage"))
@@ -73,14 +87,11 @@ struct DashboardView: View {
 
                     NavigationLink(value: DashboardDestination.memory) {
                         HStack(spacing: 14) {
-                            Gauge(value: engine.memory.usageRatio, in: 0...1) {
-                                Image(systemName: "memorychip")
-                            } currentValueLabel: {
-                                Text(MetricFormatters.percent(engine.memory.usageRatio, decimals: 0))
-                                    .monospacedDigit()
-                            }
-                            .gaugeStyle(.accessoryCircularCapacity)
-                            .tint(MetricTint.memory(engine.memory.usageRatio))
+                            PercentageCircularGauge(
+                                usage: engine.memory.usageRatio,
+                                tint: MetricTint.memory(engine.memory.usageRatio),
+                                systemImage: "memorychip"
+                            )
 
                             VStack(alignment: .leading, spacing: 3) {
                                 Text(L10n.tr("memory.title", fallback: "Memory"))
@@ -97,10 +108,17 @@ struct DashboardView: View {
                         }
                         .padding(.vertical, 4)
                     }
+                } header: {
+                    ModuleSectionHeader(
+                        title: L10n.tr("dashboard.section.performance", fallback: "Performance"),
+                        mode: .performance,
+                        engine: engine,
+                        floatingManager: floatingManager
+                    )
                 }
 
-                // 3. Storage & Thermal
-                Section(L10n.tr("dashboard.section.system", fallback: "Storage & Thermal")) {
+                // 3. Storage (Standalone Section)
+                Section {
                     NavigationLink(value: DashboardDestination.storage) {
                         VStack(alignment: .leading, spacing: 8) {
                             HStack {
@@ -127,7 +145,17 @@ struct DashboardView: View {
                         }
                         .padding(.vertical, 4)
                     }
+                } header: {
+                    ModuleSectionHeader(
+                        title: L10n.tr("storage.title", fallback: "Storage"),
+                        mode: .storage,
+                        engine: engine,
+                        floatingManager: floatingManager
+                    )
+                }
 
+                // 4. Thermal State (Standalone Section)
+                Section {
                     NavigationLink(value: DashboardDestination.thermal) {
                         VStack(alignment: .leading, spacing: 8) {
                             HStack {
@@ -152,10 +180,17 @@ struct DashboardView: View {
                         }
                         .padding(.vertical, 4)
                     }
+                } header: {
+                    ModuleSectionHeader(
+                        title: L10n.tr("thermal.title", fallback: "Thermal State"),
+                        mode: .thermal,
+                        engine: engine,
+                        floatingManager: floatingManager
+                    )
                 }
 
-                // 4. Network Speed
-                Section(L10n.tr("dashboard.section.connectivity", fallback: "Network & Device")) {
+                // 5. Network Speed
+                Section {
                     NavigationLink(value: DashboardDestination.network) {
                         VStack(alignment: .leading, spacing: 10) {
                             HStack {
@@ -235,6 +270,82 @@ struct DashboardView: View {
                         }
                         .padding(.vertical, 4)
                     }
+                } header: {
+                    ModuleSectionHeader(
+                        title: L10n.tr("network.title", fallback: "Network Speed"),
+                        mode: .network,
+                        engine: engine,
+                        floatingManager: floatingManager
+                    )
+                }
+
+                // 6. Global Floating Window (Standalone Section)
+                Section {
+                    Button {
+                        globalFloatingHaptic += 1
+                        floatingManager.toggle(mode: .global, engine: engine)
+                    } label: {
+                        HStack(spacing: 12) {
+                            Image(systemName: floatingManager.isModeActive(.global) ? "pip.exit" : "pip.enter")
+                                .font(.title3)
+                                .foregroundStyle(floatingManager.isModeActive(.global) ? Color.red : Color.accentColor)
+                                .frame(width: 28)
+
+                            VStack(alignment: .leading, spacing: 3) {
+                                Text(
+                                    floatingManager.isModeActive(.global)
+                                        ? L10n.tr("floating.global.stop", fallback: "Close Global Floating Window")
+                                        : L10n.tr("floating.global.start", fallback: "Show Global Floating Window")
+                                )
+                                .font(.headline)
+                                .foregroundStyle(floatingManager.isModeActive(.global) ? Color.red : Color.primary)
+
+                                Text(
+                                    L10n.tr(
+                                        "floating.global.capabilities",
+                                        fallback: "Can display live CPU usage, memory, network speed, thermal state, storage, and uptime."
+                                    )
+                                )
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                            }
+                        }
+                        .padding(.vertical, 2)
+                    }
+                    .disabled(!floatingManager.isSupported)
+                    .sensoryFeedback(.impact(flexibility: .soft), trigger: globalFloatingHaptic)
+
+                    NavigationLink(value: DashboardDestination.floatingSettings) {
+                        LabeledContent(L10n.tr("floating.customize.title", fallback: "Displayed Metrics")) {
+                            Text(floatingManager.selectedGlobalMetrics.map(\.shortTitle).joined(separator: " · "))
+                                .font(.subheadline)
+                                .foregroundStyle(.secondary)
+                                .lineLimit(1)
+                        }
+                    }
+
+                    if let activeMode = floatingManager.activeMode, floatingManager.isActive {
+                        LabeledContent(L10n.tr("floating.status.active", fallback: "Currently Floating")) {
+                            Label(activeMode.title, systemImage: activeMode.symbolName)
+                                .font(.subheadline)
+                                .foregroundStyle(.green)
+                        }
+                    }
+
+                    if let errorMessage = floatingManager.lastErrorMessage {
+                        Text(errorMessage)
+                            .font(.footnote)
+                            .foregroundStyle(.orange)
+                    }
+                } header: {
+                    Text(L10n.tr("floating.section.title", fallback: "Global Floating Window"))
+                } footer: {
+                    Text(
+                        L10n.tr(
+                            "floating.section.footer",
+                            fallback: "Powered by system Picture in Picture. Floats over Home Screen and other apps without interrupting audio; tapping another module switches content in place."
+                        )
+                    )
                 }
             }
             .navigationTitle(L10n.tr("dashboard.title", fallback: "System Status"))
@@ -266,14 +377,112 @@ struct DashboardView: View {
                     NetworkDetailView(engine: engine)
                 case .device:
                     DeviceDetailView(engine: engine)
+                case .floatingSettings:
+                    FloatingWindowSettingsView(engine: engine, floatingManager: floatingManager)
                 }
             }
         }
     }
 }
 
-struct CPUCircularGauge: View {
+// MARK: - Native Section Header with Per-Module Floating Window Button
+
+private struct ModuleSectionHeader: View {
+    let title: String
+    let mode: FloatingOverlayMode
+    let engine: SystemTelemetryEngine
+    let floatingManager: FloatingWindowManager
+    @State private var hapticTrigger = 0
+
+    private var isActive: Bool {
+        floatingManager.isModeActive(mode)
+    }
+
+    var body: some View {
+        HStack {
+            Text(title)
+            Spacer(minLength: 8)
+            Button {
+                hapticTrigger += 1
+                floatingManager.toggle(mode: mode, engine: engine)
+            } label: {
+                Label(
+                    isActive
+                        ? L10n.tr("floating.button.close_short", fallback: "Close")
+                        : L10n.tr("floating.button.open_short", fallback: "Float"),
+                    systemImage: isActive ? "pip.exit" : "pip.enter"
+                )
+                .font(.caption.weight(.medium))
+                .textCase(nil)
+            }
+            .buttonStyle(.borderless)
+            .tint(isActive ? Color.red : Color.accentColor)
+            .disabled(!floatingManager.isSupported)
+            .sensoryFeedback(.impact(flexibility: .soft), trigger: hapticTrigger)
+        }
+    }
+}
+
+// MARK: - Native Global Floating Window Metric Customization Page
+
+struct FloatingWindowSettingsView: View {
+    let engine: SystemTelemetryEngine
+    let floatingManager: FloatingWindowManager
+    @State private var hapticTrigger = 0
+
+    var body: some View {
+        let _ = engine.appLanguage
+
+        Form {
+            Section {
+                ForEach(FloatingMetricItem.allCases) { item in
+                    let isSelected = floatingManager.selectedGlobalMetrics.contains(item)
+                    let isLastSelected = isSelected && floatingManager.selectedGlobalMetrics.count == 1
+
+                    Toggle(isOn: Binding(
+                        get: { isSelected },
+                        set: { _ in
+                            floatingManager.toggleMetric(item)
+                        }
+                    )) {
+                        Label(item.title, systemImage: item.symbolName)
+                    }
+                    .disabled(isLastSelected)
+                }
+            } header: {
+                Text(L10n.tr("floating.customize.header", fallback: "Select Metrics for Global Floating Window"))
+            } footer: {
+                Text(L10n.tr("floating.customize.footer", fallback: "At least one metric must remain selected. Changes take effect immediately on the active floating window."))
+            }
+
+            Section {
+                Button {
+                    hapticTrigger += 1
+                    floatingManager.toggle(mode: .global, engine: engine)
+                } label: {
+                    Label(
+                        floatingManager.isModeActive(.global)
+                            ? L10n.tr("floating.global.stop", fallback: "Close Global Floating Window")
+                            : L10n.tr("floating.global.start", fallback: "Show Global Floating Window"),
+                        systemImage: floatingManager.isModeActive(.global) ? "pip.exit" : "pip.enter"
+                    )
+                    .foregroundStyle(floatingManager.isModeActive(.global) ? Color.red : Color.accentColor)
+                }
+                .disabled(!floatingManager.isSupported)
+                .sensoryFeedback(.impact(flexibility: .soft), trigger: hapticTrigger)
+            }
+        }
+        .navigationTitle(L10n.tr("floating.customize.title", fallback: "Displayed Metrics"))
+        .navigationBarTitleDisplayMode(.inline)
+    }
+}
+
+// MARK: - Reusable Native 1-Decimal Circular Gauge (CPU & Memory)
+
+struct PercentageCircularGauge: View {
     let usage: Double
+    let tint: Color
+    let systemImage: String
     var labelOverride: String? = nil
 
     private var displayText: String {
@@ -282,7 +491,7 @@ struct CPUCircularGauge: View {
 
     var body: some View {
         Gauge(value: min(max(usage, 0), 1), in: 0...1) {
-            Image(systemName: "cpu")
+            Image(systemName: systemImage)
         } currentValueLabel: {
             Text(displayText)
                 .font(.caption.weight(.semibold))
@@ -293,6 +502,6 @@ struct CPUCircularGauge: View {
                 .minimumScaleFactor(0.5)
         }
         .gaugeStyle(.accessoryCircularCapacity)
-        .tint(MetricTint.cpu(usage))
+        .tint(tint)
     }
 }
