@@ -3,6 +3,7 @@ import Charts
 
 struct CPUDetailView: View {
     let engine: SystemTelemetryEngine
+    let floatingManager: FloatingWindowManager
 
     private let coreColumns = [
         GridItem(.flexible(), spacing: 16),
@@ -149,6 +150,12 @@ struct CPUDetailView: View {
                 .frame(height: 150)
                 .padding(.vertical, 4)
             }
+
+            ModuleFloatingWindowSection(
+                mode: .cpu,
+                engine: engine,
+                floatingManager: floatingManager
+            )
         }
         .navigationTitle(L10n.tr("cpu.usage_title", fallback: "CPU Usage"))
         .navigationBarTitleDisplayMode(.inline)

@@ -214,13 +214,21 @@ final class TelemetryTests: XCTestCase {
     // MARK: - PiP Floating Window Frame & Silent Keep-Alive Verification
 
     @MainActor
-    func testFloatingSampleBufferConverterRendersAllModes() {
+    func testFloatingSampleBufferConverterRendersAllModesAtUnifiedSize() {
+        let sampleCores: [CPUCoreUsage] = [
+            CPUCoreUsage(id: 0, kind: .performance, userUsage: 0.25, systemUsage: 0.08),
+            CPUCoreUsage(id: 1, kind: .performance, userUsage: 0.20, systemUsage: 0.07),
+            CPUCoreUsage(id: 2, kind: .efficiency, userUsage: 0.14, systemUsage: 0.05),
+            CPUCoreUsage(id: 3, kind: .efficiency, userUsage: 0.12, systemUsage: 0.04),
+            CPUCoreUsage(id: 4, kind: .efficiency, userUsage: 0.10, systemUsage: 0.04),
+            CPUCoreUsage(id: 5, kind: .efficiency, userUsage: 0.09, systemUsage: 0.03)
+        ]
         let sampleCPU = CPUMetrics(
             totalUsage: 0.246,
             userUsage: 0.182,
             systemUsage: 0.064,
             idleUsage: 0.754,
-            cores: [],
+            cores: sampleCores,
             performanceCoreCount: 2,
             efficiencyCoreCount: 4
         )
@@ -253,6 +261,11 @@ final class TelemetryTests: XCTestCase {
             todayUploadBytes: 185_000_000
         )
 
+        let expectedSize = CGSize(
+            width: FloatingOverlaySnapshot.unifiedCanvasSize.width * 2,
+            height: FloatingOverlaySnapshot.unifiedCanvasSize.height * 2
+        )
+
         let globalConfigs: [[FloatingMetricItem]] = [
             [.cpu],
             FloatingMetricItem.defaultSelection,
@@ -260,22 +273,26 @@ final class TelemetryTests: XCTestCase {
         ]
 
         for metrics in globalConfigs {
-            let snap = FloatingOverlaySnapshot(
-                mode: .global,
-                selectedGlobalMetrics: metrics,
-                cpu: sampleCPU,
-                memory: sampleMem,
-                storage: sampleStorage,
-                thermalLevel: .nominal,
-                network: sampleNet,
-                device: .placeholder
-            )
-            verifyValidSampleBuffer(for: snap)
+            for scheme in [ColorScheme.light, ColorScheme.dark] {
+                let snap = FloatingOverlaySnapshot(
+                    mode: .global,
+                    selectedGlobalMetrics: metrics,
+                    colorScheme: scheme,
+                    cpu: sampleCPU,
+                    memory: sampleMem,
+                    storage: sampleStorage,
+                    thermalLevel: .nominal,
+                    network: sampleNet,
+                    device: .placeholder
+                )
+                verifyValidSampleBuffer(for: snap, expectedSize: expectedSize)
+            }
         }
 
         for mode in FloatingOverlayMode.allCases where mode != .global {
             let snap = FloatingOverlaySnapshot(
                 mode: mode,
+                colorScheme: .light,
                 cpu: sampleCPU,
                 memory: sampleMem,
                 storage: sampleStorage,
@@ -283,22 +300,88 @@ final class TelemetryTests: XCTestCase {
                 network: sampleNet,
                 device: .placeholder
             )
-            verifyValidSampleBuffer(for: snap)
+            verifyValidSampleBuffer(for: snap, expectedSize: expectedSize)
         }
     }
 
     @MainActor
-    private func verifyValidSampleBuffer(for snapshot: FloatingOverlaySnapshot) {
+    func testFloatingOverlayAdaptsBackgroundToLightAndDarkMode() {
+        let lightSnap = FloatingOverlaySnapshot(
+            mode: .cpu,
+            colorScheme: .light,
+            cpu: .empty,
+            memory: .empty,
+            storage: .empty,
+            thermalLevel: .nominal,
+            network: .empty,
+            device: .placeholder
+        )
+        let darkSnap = FloatingOverlaySnapshot(
+            mode: .cpu,
+            colorScheme: .dark,
+            cpu: .empty,
+            memory: .empty,
+            storage: .empty,
+            thermalLevel: .nominal,
+            network: .empty,
+            device: .placeholder
+        )
+
+        let lightLuminance = cornerPixelLuminance(for: lightSnap)
+        let darkLuminance = cornerPixelLuminance(for: darkSnap)
+
+        XCTAssertGreaterThan(lightLuminance, 200, "Light mode floating window must render bright system background")
+        XCTAssertLessThan(darkLuminance, 50, "Dark mode floating window must render dark system background")
+    }
+
+    @MainActor
+    func testFloatingWindowManagerUsesFiniteNonLivestreamTimeRange() {
+        let manager = FloatingWindowManager()
+        let range = manager.currentFinitePlaybackTimeRange()
+        XCTAssertTrue(range.start.isNumeric)
+        XCTAssertTrue(range.duration.isNumeric)
+        XCTAssertFalse(range.duration.isIndefinite)
+        XCTAssertFalse(range.duration.isPositiveInfinity)
+        XCTAssertGreaterThanOrEqual(range.duration.seconds, 86_400.0)
+    }
+
+    @MainActor
+    private func cornerPixelLuminance(for snapshot: FloatingOverlaySnapshot) -> Double {
+        let renderer = ImageRenderer(content: FloatingOverlayCardView(snapshot: snapshot))
+        renderer.scale = 2.0
+        renderer.isOpaque = true
+        guard let cgImage = renderer.cgImage else {
+            XCTFail("Failed to render FloatingOverlayCardView")
+            return -1
+        }
+        var pixel = [UInt8](repeating: 0, count: 4)
+        let colorSpace = CGColorSpaceCreateDeviceRGB()
+        guard let context = CGContext(
+            data: &pixel,
+            width: 1,
+            height: 1,
+            bitsPerComponent: 8,
+            bytesPerRow: 4,
+            space: colorSpace,
+            bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue
+        ) else {
+            XCTFail("Failed to create 1x1 sampling context")
+            return -1
+        }
+        // Draw top-left corner background region into the 1x1 sampling context
+        context.draw(cgImage, in: CGRect(x: -4, y: -(cgImage.height - 5), width: cgImage.width, height: cgImage.height))
+        return (Double(pixel[0]) + Double(pixel[1]) + Double(pixel[2])) / 3.0
+    }
+
+    @MainActor
+    private func verifyValidSampleBuffer(for snapshot: FloatingOverlaySnapshot, expectedSize: CGSize) {
         guard let output = FloatingSampleBufferConverter.makeSampleBuffer(from: snapshot) else {
             XCTFail("Expected non-nil CMSampleBuffer for mode \(snapshot.mode)")
             return
         }
         XCTAssertTrue(CMSampleBufferIsValid(output.buffer))
         XCTAssertTrue(CMSampleBufferDataIsReady(output.buffer))
-        XCTAssertEqual(Int(output.pixelSize.width) % 2, 0)
-        XCTAssertEqual(Int(output.pixelSize.height) % 2, 0)
-        XCTAssertGreaterThan(output.pixelSize.width, 300)
-        XCTAssertGreaterThan(output.pixelSize.height, 100)
+        XCTAssertEqual(output.pixelSize, expectedSize, "Mode \(snapshot.mode) must match unified Global Floating Window size")
 
         if let attachments = CMSampleBufferGetSampleAttachmentsArray(output.buffer, createIfNecessary: false),
            CFArrayGetCount(attachments) > 0,

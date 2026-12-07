@@ -6,6 +6,7 @@ enum AppTab: Hashable {
 }
 
 struct MainTabView: View {
+    @Environment(\.colorScheme) private var colorScheme
     let engine: SystemTelemetryEngine
     let floatingManager: FloatingWindowManager
     @State private var selectedTab: AppTab = .home
@@ -32,11 +33,23 @@ struct MainTabView: View {
         }
         .tabBarMinimizeBehavior(.automatic)
         .environment(\.locale, engine.appLanguage.locale)
+        .onAppear {
+            floatingManager.updateColorScheme(colorScheme)
+        }
+        .onChange(of: colorScheme) { _, newScheme in
+            floatingManager.updateColorScheme(newScheme)
+        }
         .background(alignment: .bottomLeading) {
-            // Keeps AVSampleBufferDisplayLayer attached to an active UIWindow so PiP can launch immediately.
-            PiPSampleBufferHostView(displayLayer: floatingManager.displayLayer) {
-                floatingManager.prepareHostLayerIfNeeded(engine: engine)
-            }
+            // Keeps AVSampleBufferDisplayLayer attached to an active UIWindow and observes live system appearance changes.
+            PiPSampleBufferHostView(
+                displayLayer: floatingManager.displayLayer,
+                onAttachedToWindow: {
+                    floatingManager.prepareHostLayerIfNeeded(engine: engine)
+                },
+                onInterfaceStyleChanged: { style in
+                    floatingManager.updateInterfaceStyle(style)
+                }
+            )
             .frame(width: 16, height: 9)
             .opacity(0.01)
             .allowsHitTesting(false)

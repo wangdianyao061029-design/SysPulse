@@ -2,6 +2,7 @@ import SwiftUI
 
 struct DeviceDetailView: View {
     let engine: SystemTelemetryEngine
+    let floatingManager: FloatingWindowManager
 
     var body: some View {
         let _ = engine.appLanguage
@@ -64,6 +65,12 @@ struct DeviceDetailView: View {
                         .monospacedDigit()
                 }
             }
+
+            ModuleFloatingWindowSection(
+                mode: .device,
+                engine: engine,
+                floatingManager: floatingManager
+            )
         }
         .navigationTitle(L10n.tr("device.title", fallback: "Device & Chip"))
         .navigationBarTitleDisplayMode(.inline)

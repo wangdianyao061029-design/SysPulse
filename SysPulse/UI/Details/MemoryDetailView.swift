@@ -3,6 +3,7 @@ import Charts
 
 struct MemoryDetailView: View {
     let engine: SystemTelemetryEngine
+    let floatingManager: FloatingWindowManager
 
     var body: some View {
         let _ = engine.appLanguage
@@ -183,6 +184,12 @@ struct MemoryDetailView: View {
             } footer: {
                 Text(L10n.tr("memory.note_pressure", fallback: "iOS caches files in inactive memory and reclaims them automatically when apps need RAM."))
             }
+
+            ModuleFloatingWindowSection(
+                mode: .memory,
+                engine: engine,
+                floatingManager: floatingManager
+            )
         }
         .navigationTitle(L10n.tr("memory.title", fallback: "Memory"))
         .navigationBarTitleDisplayMode(.inline)

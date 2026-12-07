@@ -1,5 +1,6 @@
 import Foundation
 import SwiftUI
+import UIKit
 import AVKit
 import AVFoundation
 import CoreMedia
@@ -14,6 +15,7 @@ enum FloatingSampleBufferConverter {
     @MainActor
     static func makeSampleBuffer(
         from snapshot: FloatingOverlaySnapshot,
+        presentationTime: CMTime = .zero,
         scale: CGFloat = 2.0
     ) -> (buffer: CMSampleBuffer, pixelSize: CGSize)? {
         let view = FloatingOverlayCardView(snapshot: snapshot)
@@ -82,10 +84,9 @@ enum FloatingSampleBufferConverter {
             return nil
         }
 
-        let nowPTS = CMClockGetTime(CMClockGetHostTimeClock())
         var timing = CMSampleTimingInfo(
             duration: CMTime(value: 1, timescale: 30),
-            presentationTimeStamp: nowPTS,
+            presentationTimeStamp: presentationTime,
             decodeTimeStamp: .invalid
         )
 
@@ -168,6 +169,7 @@ final class FloatingWindowManager: NSObject {
     private(set) var isActive: Bool = false
     private(set) var isStarting: Bool = false
     private(set) var activeMode: FloatingOverlayMode?
+    private(set) var activeColorScheme: ColorScheme
     private(set) var lastErrorMessage: String?
 
     var selectedGlobalMetrics: [FloatingMetricItem] {
@@ -188,6 +190,7 @@ final class FloatingWindowManager: NSObject {
 
     // MARK: - Non-Observed AVKit / Audio Internals
     @ObservationIgnored let displayLayer = AVSampleBufferDisplayLayer()
+    @ObservationIgnored nonisolated(unsafe) let renderSynchronizer = AVSampleBufferRenderSynchronizer()
     @ObservationIgnored private let store: SharedSnapshotStore
     @ObservationIgnored private var pipController: AVPictureInPictureController?
     @ObservationIgnored nonisolated(unsafe) private var possibleObservation: NSKeyValueObservation?
@@ -200,14 +203,45 @@ final class FloatingWindowManager: NSObject {
     init(store: SharedSnapshotStore = .shared) {
         self.store = store
         self.selectedGlobalMetrics = store.loadFloatingMetrics()
+        self.activeColorScheme = Self.currentSystemColorScheme()
         super.init()
         displayLayer.videoGravity = .resizeAspect
         displayLayer.preventsDisplaySleepDuringVideoPlayback = false
+        renderSynchronizer.addRenderer(displayLayer.sampleBufferRenderer)
+        renderSynchronizer.setRate(1.0, time: .zero)
     }
 
     deinit {
         pendingStartTask?.cancel()
         possibleObservation?.invalidate()
+    }
+
+    // MARK: - System Appearance Sync
+
+    func updateColorScheme(_ scheme: ColorScheme) {
+        guard activeColorScheme != scheme else { return }
+        activeColorScheme = scheme
+        if isActive || isStarting, let engine = boundEngine {
+            renderFrame(from: engine, forceFlush: false)
+        }
+    }
+
+    func updateInterfaceStyle(_ style: UIUserInterfaceStyle) {
+        switch style {
+        case .dark:
+            updateColorScheme(.dark)
+        case .light:
+            updateColorScheme(.light)
+        default:
+            break
+        }
+    }
+
+    private static func currentSystemColorScheme() -> ColorScheme {
+        if let scene = UIApplication.shared.connectedScenes.compactMap({ $0 as? UIWindowScene }).first {
+            return scene.traitCollection.userInterfaceStyle == .dark ? .dark : .light
+        }
+        return UITraitCollection.current.userInterfaceStyle == .dark ? .dark : .light
     }
 
     // MARK: - Host Layer Attachment & Pre-Warm
@@ -239,6 +273,7 @@ final class FloatingWindowManager: NSObject {
         let snapshot = FloatingOverlaySnapshot(
             mode: activeMode ?? .global,
             selectedGlobalMetrics: selectedGlobalMetrics,
+            colorScheme: activeColorScheme,
             engine: engine
         )
         enqueueSnapshot(snapshot, forceFlush: true)
@@ -277,10 +312,10 @@ final class FloatingWindowManager: NSObject {
             return
         }
 
-        // If PiP is already open in another mode, switch content seamlessly in place.
+        // If PiP is already open in another mode, switch content seamlessly in place (identical window size).
         if isActive {
             activeMode = mode
-            renderFrame(from: engine, forceFlush: true)
+            renderFrame(from: engine, forceFlush: false)
             return
         }
 
@@ -290,6 +325,7 @@ final class FloatingWindowManager: NSObject {
     func start(mode: FloatingOverlayMode, engine: SystemTelemetryEngine) {
         boundEngine = engine
         lastErrorMessage = nil
+        activeColorScheme = Self.currentSystemColorScheme()
         prepareHostLayerIfNeeded(engine: engine)
 
         guard let controller = pipController else {
@@ -301,19 +337,20 @@ final class FloatingWindowManager: NSObject {
         activeMode = mode
         isStarting = true
 
+        // Reset finite timeline to zero for standard (non-livestream) PiP presentation.
+        renderSynchronizer.setRate(1.0, time: .zero)
+
         activateAudioKeepAlive()
         renderFrame(from: engine, forceFlush: true)
         controller.invalidatePlaybackState()
 
         if controller.isPictureInPicturePossible {
-            // Brief yield lets AVSampleBufferDisplayLayer commit the freshly enqueued frame.
             pendingStartTask = Task { @MainActor [weak self] in
                 try? await Task.sleep(nanoseconds: 60_000_000)
                 guard !Task.isCancelled else { return }
                 self?.startPiPIfPending()
             }
         } else {
-            // Wait for KVO isPictureInPicturePossible, with retry + timeout guard.
             pendingStartTask = Task { @MainActor [weak self] in
                 for _ in 0..<12 {
                     try? await Task.sleep(nanoseconds: 200_000_000)
@@ -356,13 +393,32 @@ final class FloatingWindowManager: NSObject {
     func renderFrame(from engine: SystemTelemetryEngine, forceFlush: Bool = false) {
         boundEngine = engine
         guard isActive || isStarting else { return }
+        // Refresh live system appearance on every frame in case appearance changed while backgrounded.
+        let liveScheme = Self.currentSystemColorScheme()
+        if liveScheme != activeColorScheme {
+            activeColorScheme = liveScheme
+        }
+
         let mode = activeMode ?? .global
         let snapshot = FloatingOverlaySnapshot(
             mode: mode,
             selectedGlobalMetrics: selectedGlobalMetrics,
+            colorScheme: activeColorScheme,
             engine: engine
         )
         enqueueSnapshot(snapshot, forceFlush: forceFlush)
+    }
+
+    // MARK: - Finite Playback Time Range (Normal Non-Livestream PiP Style)
+
+    nonisolated func currentFinitePlaybackTimeRange() -> CMTimeRange {
+        let currentSeconds = max(0, CMTimeGetSeconds(renderSynchronizer.currentTime()))
+        let safeSeconds = currentSeconds.isFinite ? currentSeconds : 0
+        let finiteDuration = max(86_400.0, safeSeconds + 86_400.0)
+        return CMTimeRange(
+            start: .zero,
+            duration: CMTime(seconds: finiteDuration, preferredTimescale: 600)
+        )
     }
 
     // MARK: - Private Helpers
@@ -374,7 +430,11 @@ final class FloatingWindowManager: NSObject {
     }
 
     private func enqueueSnapshot(_ snapshot: FloatingOverlaySnapshot, forceFlush: Bool) {
-        guard let result = FloatingSampleBufferConverter.makeSampleBuffer(from: snapshot) else {
+        let pts = renderSynchronizer.currentTime()
+        guard let result = FloatingSampleBufferConverter.makeSampleBuffer(
+            from: snapshot,
+            presentationTime: pts
+        ) else {
             return
         }
 
@@ -498,8 +558,9 @@ extension FloatingWindowManager: AVPictureInPictureSampleBufferPlaybackDelegate 
         _ pictureInPictureController: AVPictureInPictureController,
         setPlaying playing: Bool
     ) {
-        // Keep telemetry stream live even if user taps the PiP play/pause overlay.
+        // Keep telemetry stream updating smoothly in normal PiP mode.
         Task { @MainActor [weak self] in
+            self?.renderSynchronizer.setRate(1.0, time: self?.renderSynchronizer.currentTime() ?? .zero)
             self?.pipController?.invalidatePlaybackState()
         }
     }
@@ -507,7 +568,8 @@ extension FloatingWindowManager: AVPictureInPictureSampleBufferPlaybackDelegate 
     nonisolated func pictureInPictureControllerTimeRangeForPlayback(
         _ pictureInPictureController: AVPictureInPictureController
     ) -> CMTimeRange {
-        CMTimeRange(start: .zero, duration: .positiveInfinity)
+        // Finite range suppresses iOS's "LIVE" livestream PiP badge & uses normal PiP presentation.
+        currentFinitePlaybackTimeRange()
     }
 
     nonisolated func pictureInPictureControllerIsPlaybackPaused(
@@ -520,7 +582,7 @@ extension FloatingWindowManager: AVPictureInPictureSampleBufferPlaybackDelegate 
         _ pictureInPictureController: AVPictureInPictureController,
         didTransitionToRenderSize newRenderSize: CMVideoDimensions
     ) {
-        // Aspect ratio is controlled cleanly by the enqueued sample buffer dimensions.
+        // Aspect ratio stays fixed via unified canvas dimensions across all modes.
     }
 
     nonisolated func pictureInPictureController(

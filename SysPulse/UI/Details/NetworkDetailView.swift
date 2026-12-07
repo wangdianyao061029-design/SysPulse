@@ -3,6 +3,7 @@ import Charts
 
 struct NetworkDetailView: View {
     let engine: SystemTelemetryEngine
+    let floatingManager: FloatingWindowManager
 
     var body: some View {
         let _ = engine.appLanguage
@@ -148,6 +149,12 @@ struct NetworkDetailView: View {
             } footer: {
                 Text(L10n.tr("network.zero_permission_note", fallback: "Passive kernel interface counters (getifaddrs) — zero network or location permissions required."))
             }
+
+            ModuleFloatingWindowSection(
+                mode: .network,
+                engine: engine,
+                floatingManager: floatingManager
+            )
         }
         .navigationTitle(L10n.tr("network.title", fallback: "Network Speed"))
         .navigationBarTitleDisplayMode(.inline)

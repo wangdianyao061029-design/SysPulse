@@ -475,6 +475,12 @@
         "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "运行" } }
       }
     },
+    "floating.mode.cpu" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "CPU Usage" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "CPU 占用率" } }
+      }
+    },
     "floating.mode.device" : {
       "localizations" : {
         "en" : { "stringUnit" : { "state" : "translated", "value" : "Device & Uptime" } },
@@ -485,6 +491,12 @@
       "localizations" : {
         "en" : { "stringUnit" : { "state" : "translated", "value" : "Global Overview" } },
         "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "全局悬浮监控" } }
+      }
+    },
+    "floating.mode.memory" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Memory" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "内存" } }
       }
     },
     "floating.mode.network" : {
@@ -511,10 +523,34 @@
         "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "发热状态" } }
       }
     },
+    "floating.module.section_footer" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Uses the same window size as Global Floating Window and automatically follows system Light and Dark Mode." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "与全局悬浮窗保持统一大小，背景自动跟随系统浅色与深色模式切换。" } }
+      }
+    },
+    "floating.module.section_header" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Floating Window" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "悬浮窗" } }
+      }
+    },
+    "floating.module.start_format" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Show %@ Floating Window" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "开启%@悬浮窗" } }
+      }
+    },
+    "floating.module.stop_format" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Close %@ Floating Window" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "关闭%@悬浮窗" } }
+      }
+    },
     "floating.section.footer" : {
       "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Powered by system Picture in Picture. Floats over Home Screen and other apps without interrupting audio; tapping another module switches content in place." } },
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "基于系统原生画中画，切至桌面或其他 App 时仍可自由拖动悬浮显示且不打断音乐或视频声音；点击其他模块按钮可原地切换内容。" } }
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Powered by system Picture in Picture. Floats over Home Screen and other apps without interrupting audio; open any module page to launch its dedicated floating window." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "基于系统原生画中画，切至桌面或其他 App 时仍可自由拖动悬浮显示且不打断音乐或视频声音；进入任意模块详情页可单独开启该模块悬浮窗，背景自动跟随系统深浅色模式。" } }
       }
     },
     "floating.section.title" : {

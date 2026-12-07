@@ -65,7 +65,8 @@ enum AppLanguage: String, CaseIterable, Identifiable, Codable, Sendable {
 enum FloatingOverlayMode: String, CaseIterable, Identifiable, Codable, Sendable {
     case global
     case device
-    case performance
+    case cpu
+    case memory
     case storage
     case thermal
     case network
@@ -78,8 +79,10 @@ enum FloatingOverlayMode: String, CaseIterable, Identifiable, Codable, Sendable 
             return L10n.tr("floating.mode.global", fallback: "Global Overview")
         case .device:
             return L10n.tr("floating.mode.device", fallback: "Device & Uptime")
-        case .performance:
-            return L10n.tr("floating.mode.performance", fallback: "Performance")
+        case .cpu:
+            return L10n.tr("floating.mode.cpu", fallback: "CPU Usage")
+        case .memory:
+            return L10n.tr("floating.mode.memory", fallback: "Memory")
         case .storage:
             return L10n.tr("floating.mode.storage", fallback: "Storage")
         case .thermal:
@@ -93,7 +96,8 @@ enum FloatingOverlayMode: String, CaseIterable, Identifiable, Codable, Sendable 
         switch self {
         case .global: return "pip"
         case .device: return "iphone"
-        case .performance: return "cpu"
+        case .cpu: return "cpu"
+        case .memory: return "memorychip"
         case .storage: return "internaldrive"
         case .thermal: return "thermometer.medium"
         case .network: return "network"

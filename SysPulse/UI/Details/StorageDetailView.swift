@@ -3,6 +3,7 @@ import Charts
 
 struct StorageDetailView: View {
     let engine: SystemTelemetryEngine
+    let floatingManager: FloatingWindowManager
 
     var body: some View {
         let _ = engine.appLanguage
@@ -113,6 +114,12 @@ struct StorageDetailView: View {
             } footer: {
                 Text(L10n.tr("storage.note", fallback: "System available space aligns with iOS Settings and includes temporary caches that iOS can reclaim automatically."))
             }
+
+            ModuleFloatingWindowSection(
+                mode: .storage,
+                engine: engine,
+                floatingManager: floatingManager
+            )
         }
         .navigationTitle(L10n.tr("storage.title", fallback: "Storage"))
         .navigationBarTitleDisplayMode(.inline)

@@ -2,6 +2,7 @@ import SwiftUI
 
 struct ThermalDetailView: View {
     let engine: SystemTelemetryEngine
+    let floatingManager: FloatingWindowManager
 
     var body: some View {
         let _ = engine.appLanguage
@@ -82,6 +83,12 @@ struct ThermalDetailView: View {
                     }
                 }
             }
+
+            ModuleFloatingWindowSection(
+                mode: .thermal,
+                engine: engine,
+                floatingManager: floatingManager
+            )
         }
         .navigationTitle(L10n.tr("thermal.title", fallback: "Thermal State"))
         .navigationBarTitleDisplayMode(.inline)

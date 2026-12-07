@@ -23,7 +23,7 @@ struct DashboardView: View {
         NavigationStack {
             List {
                 // 1. Device, OS Version, Chip & Uptime
-                Section {
+                Section(L10n.tr("device.system_section", fallback: "Device & System")) {
                     NavigationLink(value: DashboardDestination.device) {
                         HStack(spacing: 12) {
                             Image(systemName: engine.device.identifier.hasPrefix("iPad") ? "ipad" : "iphone")
@@ -51,17 +51,10 @@ struct DashboardView: View {
                         L10n.tr("device.process_node", fallback: "Process Node"),
                         value: engine.device.spec.processNode
                     )
-                } header: {
-                    ModuleSectionHeader(
-                        title: L10n.tr("device.system_section", fallback: "Device & System"),
-                        mode: .device,
-                        engine: engine,
-                        floatingManager: floatingManager
-                    )
                 }
 
                 // 2. Performance (CPU & Memory, both 1-decimal circular gauges)
-                Section {
+                Section(L10n.tr("dashboard.section.performance", fallback: "Performance")) {
                     NavigationLink(value: DashboardDestination.cpu) {
                         HStack(spacing: 14) {
                             PercentageCircularGauge(
@@ -108,17 +101,10 @@ struct DashboardView: View {
                         }
                         .padding(.vertical, 4)
                     }
-                } header: {
-                    ModuleSectionHeader(
-                        title: L10n.tr("dashboard.section.performance", fallback: "Performance"),
-                        mode: .performance,
-                        engine: engine,
-                        floatingManager: floatingManager
-                    )
                 }
 
                 // 3. Storage (Standalone Section)
-                Section {
+                Section(L10n.tr("storage.title", fallback: "Storage")) {
                     NavigationLink(value: DashboardDestination.storage) {
                         VStack(alignment: .leading, spacing: 8) {
                             HStack {
@@ -145,17 +131,10 @@ struct DashboardView: View {
                         }
                         .padding(.vertical, 4)
                     }
-                } header: {
-                    ModuleSectionHeader(
-                        title: L10n.tr("storage.title", fallback: "Storage"),
-                        mode: .storage,
-                        engine: engine,
-                        floatingManager: floatingManager
-                    )
                 }
 
                 // 4. Thermal State (Standalone Section)
-                Section {
+                Section(L10n.tr("thermal.title", fallback: "Thermal State")) {
                     NavigationLink(value: DashboardDestination.thermal) {
                         VStack(alignment: .leading, spacing: 8) {
                             HStack {
@@ -180,17 +159,10 @@ struct DashboardView: View {
                         }
                         .padding(.vertical, 4)
                     }
-                } header: {
-                    ModuleSectionHeader(
-                        title: L10n.tr("thermal.title", fallback: "Thermal State"),
-                        mode: .thermal,
-                        engine: engine,
-                        floatingManager: floatingManager
-                    )
                 }
 
-                // 5. Network Speed
-                Section {
+                // 5. Network Speed (Standalone Section)
+                Section(L10n.tr("network.title", fallback: "Network Speed")) {
                     NavigationLink(value: DashboardDestination.network) {
                         VStack(alignment: .leading, spacing: 10) {
                             HStack {
@@ -270,16 +242,9 @@ struct DashboardView: View {
                         }
                         .padding(.vertical, 4)
                     }
-                } header: {
-                    ModuleSectionHeader(
-                        title: L10n.tr("network.title", fallback: "Network Speed"),
-                        mode: .network,
-                        engine: engine,
-                        floatingManager: floatingManager
-                    )
                 }
 
-                // 6. Global Floating Window (Standalone Section)
+                // 6. Global Floating Window (Unchanged Standalone Home Section)
                 Section {
                     Button {
                         globalFloatingHaptic += 1
@@ -343,7 +308,7 @@ struct DashboardView: View {
                     Text(
                         L10n.tr(
                             "floating.section.footer",
-                            fallback: "Powered by system Picture in Picture. Floats over Home Screen and other apps without interrupting audio; tapping another module switches content in place."
+                            fallback: "Powered by system Picture in Picture. Floats over Home Screen and other apps without interrupting audio; open any module page to launch its dedicated floating window."
                         )
                     )
                 }
@@ -366,17 +331,17 @@ struct DashboardView: View {
             .navigationDestination(for: DashboardDestination.self) { destination in
                 switch destination {
                 case .cpu:
-                    CPUDetailView(engine: engine)
+                    CPUDetailView(engine: engine, floatingManager: floatingManager)
                 case .memory:
-                    MemoryDetailView(engine: engine)
+                    MemoryDetailView(engine: engine, floatingManager: floatingManager)
                 case .storage:
-                    StorageDetailView(engine: engine)
+                    StorageDetailView(engine: engine, floatingManager: floatingManager)
                 case .thermal:
-                    ThermalDetailView(engine: engine)
+                    ThermalDetailView(engine: engine, floatingManager: floatingManager)
                 case .network:
-                    NetworkDetailView(engine: engine)
+                    NetworkDetailView(engine: engine, floatingManager: floatingManager)
                 case .device:
-                    DeviceDetailView(engine: engine)
+                    DeviceDetailView(engine: engine, floatingManager: floatingManager)
                 case .floatingSettings:
                     FloatingWindowSettingsView(engine: engine, floatingManager: floatingManager)
                 }
@@ -385,40 +350,53 @@ struct DashboardView: View {
     }
 }
 
-// MARK: - Native Section Header with Per-Module Floating Window Button
+// MARK: - Reusable Native Floating Window Menu Section Inside Each Module Detail Page
 
-private struct ModuleSectionHeader: View {
-    let title: String
+struct ModuleFloatingWindowSection: View {
     let mode: FloatingOverlayMode
     let engine: SystemTelemetryEngine
     let floatingManager: FloatingWindowManager
     @State private var hapticTrigger = 0
 
-    private var isActive: Bool {
+    private var isThisModeActive: Bool {
         floatingManager.isModeActive(mode)
     }
 
     var body: some View {
-        HStack {
-            Text(title)
-            Spacer(minLength: 8)
+        Section {
             Button {
                 hapticTrigger += 1
                 floatingManager.toggle(mode: mode, engine: engine)
             } label: {
-                Label(
-                    isActive
-                        ? L10n.tr("floating.button.close_short", fallback: "Close")
-                        : L10n.tr("floating.button.open_short", fallback: "Float"),
-                    systemImage: isActive ? "pip.exit" : "pip.enter"
-                )
-                .font(.caption.weight(.medium))
-                .textCase(nil)
+                Label {
+                    Text(
+                        isThisModeActive
+                            ? L10n.format("floating.module.stop_format", fallback: "Close %@ Floating Window", mode.title)
+                            : L10n.format("floating.module.start_format", fallback: "Show %@ Floating Window", mode.title)
+                    )
+                    .foregroundStyle(isThisModeActive ? Color.red : Color.primary)
+                } icon: {
+                    Image(systemName: isThisModeActive ? "pip.exit" : "pip.enter")
+                        .foregroundStyle(isThisModeActive ? Color.red : Color.accentColor)
+                }
             }
-            .buttonStyle(.borderless)
-            .tint(isActive ? Color.red : Color.accentColor)
             .disabled(!floatingManager.isSupported)
             .sensoryFeedback(.impact(flexibility: .soft), trigger: hapticTrigger)
+
+            if let errorMessage = floatingManager.lastErrorMessage {
+                Text(errorMessage)
+                    .font(.footnote)
+                    .foregroundStyle(.orange)
+            }
+        } header: {
+            Text(L10n.tr("floating.module.section_header", fallback: "Floating Window"))
+        } footer: {
+            Text(
+                L10n.tr(
+                    "floating.module.section_footer",
+                    fallback: "Uses the same window size as Global Floating Window and automatically follows system Light and Dark Mode."
+                )
+            )
         }
     }
 }
