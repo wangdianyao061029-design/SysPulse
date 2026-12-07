@@ -385,6 +385,12 @@
         "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "悬浮窗" } }
       }
     },
+    "floating.cpu.core_prefix" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Core #" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "核#" } }
+      }
+    },
     "floating.customize.footer" : {
       "localizations" : {
         "en" : { "stringUnit" : { "state" : "translated", "value" : "At least one metric must remain selected. Changes take effect immediately on the active floating window." } },
@@ -423,8 +429,14 @@
     },
     "floating.global.capabilities" : {
       "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Can display live CPU usage, memory, network speed, thermal state, storage, and uptime." } },
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "可实时显示：CPU 占用率、内存占用、实时网速、发热状态、储存空间与连续运行时长" } }
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Live monitor card: 6-core CPU bars, 5-category memory breakdown, session & live network speed, and thermal state. Customize items below." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "实时展示：CPU 6 核进度条、5 类内存明细、本次累计与实时网速及发热状态，可在下方自由勾选显示项。" } }
+      }
+    },
+    "floating.global_card.title" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Global Monitor (Live)" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "全局监控（实时）" } }
       }
     },
     "floating.global.start" : {
@@ -437,6 +449,36 @@
       "localizations" : {
         "en" : { "stringUnit" : { "state" : "translated", "value" : "Close Global Floating Window" } },
         "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "关闭全局悬浮窗" } }
+      }
+    },
+    "floating.memory.active" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Active" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "活跃" } }
+      }
+    },
+    "floating.memory.compressed" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Comp." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "压缩" } }
+      }
+    },
+    "floating.memory.free" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Free" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "空闲" } }
+      }
+    },
+    "floating.memory.inactive" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Inactive" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "不活跃" } }
+      }
+    },
+    "floating.memory.wired" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Wired" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "联动" } }
       }
     },
     "floating.metric.cpu_short" : {
@@ -545,6 +587,18 @@
       "localizations" : {
         "en" : { "stringUnit" : { "state" : "translated", "value" : "Close %@ Floating Window" } },
         "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "关闭%@悬浮窗" } }
+      }
+    },
+    "floating.network.realtime_speed" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Live Speed" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "实时速率" } }
+      }
+    },
+    "floating.network.session_total" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Session Total" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "本次累计" } }
       }
     },
     "floating.section.footer" : {

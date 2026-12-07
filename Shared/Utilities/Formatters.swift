@@ -11,6 +11,12 @@ enum MetricFormatters {
         return formatter.string(fromByteCount: Int64(clamping: bytes))
     }
 
+    /// Formats memory/RAM size strictly in binary gigabytes with 2 decimal places (e.g. "1.52 GB").
+    static func memoryGB(_ bytes: UInt64) -> String {
+        let gb = Double(bytes) / 1_073_741_824.0
+        return String(format: "%.2f GB", gb)
+    }
+
     /// Formats disk storage sizes using decimal units (1000-based, matching iOS Settings).
     static func storage(_ bytes: UInt64) -> String {
         let formatter = ByteCountFormatter()

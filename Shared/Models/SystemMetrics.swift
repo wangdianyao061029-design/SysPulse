@@ -391,6 +391,34 @@ struct NetworkMetrics: Equatable, Sendable {
     let cellularSentSinceBoot: UInt64
     let todayDownloadBytes: UInt64
     let todayUploadBytes: UInt64
+    let sessionDownloadBytes: UInt64
+    let sessionUploadBytes: UInt64
+
+    init(
+        downloadBytesPerSec: Double,
+        uploadBytesPerSec: Double,
+        interfaceType: NetworkInterfaceType,
+        wifiReceivedSinceBoot: UInt64,
+        wifiSentSinceBoot: UInt64,
+        cellularReceivedSinceBoot: UInt64,
+        cellularSentSinceBoot: UInt64,
+        todayDownloadBytes: UInt64,
+        todayUploadBytes: UInt64,
+        sessionDownloadBytes: UInt64 = 0,
+        sessionUploadBytes: UInt64 = 0
+    ) {
+        self.downloadBytesPerSec = downloadBytesPerSec
+        self.uploadBytesPerSec = uploadBytesPerSec
+        self.interfaceType = interfaceType
+        self.wifiReceivedSinceBoot = wifiReceivedSinceBoot
+        self.wifiSentSinceBoot = wifiSentSinceBoot
+        self.cellularReceivedSinceBoot = cellularReceivedSinceBoot
+        self.cellularSentSinceBoot = cellularSentSinceBoot
+        self.todayDownloadBytes = todayDownloadBytes
+        self.todayUploadBytes = todayUploadBytes
+        self.sessionDownloadBytes = sessionDownloadBytes
+        self.sessionUploadBytes = sessionUploadBytes
+    }
 
     var totalReceivedSinceBoot: UInt64 {
         wifiReceivedSinceBoot &+ cellularReceivedSinceBoot
@@ -409,7 +437,9 @@ struct NetworkMetrics: Equatable, Sendable {
         cellularReceivedSinceBoot: 0,
         cellularSentSinceBoot: 0,
         todayDownloadBytes: 0,
-        todayUploadBytes: 0
+        todayUploadBytes: 0,
+        sessionDownloadBytes: 0,
+        sessionUploadBytes: 0
     )
 }
 

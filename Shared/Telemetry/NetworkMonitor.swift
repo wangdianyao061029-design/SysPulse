@@ -28,6 +28,8 @@ final class NetworkMonitor {
 
     private let store: SharedSnapshotStore
     private var todayRecord: TodayTrafficRecord
+    private var sessionDownloadBytes: UInt64 = 0
+    private var sessionUploadBytes: UInt64 = 0
 
     init(store: SharedSnapshotStore = .shared) {
         self.store = store
@@ -69,6 +71,8 @@ final class NetworkMonitor {
 
     func resetTodayTraffic(now: Date = Date()) {
         todayRecord = TodayTrafficRecord(dayKey: store.dayKey(for: now), downloadBytes: 0, uploadBytes: 0)
+        sessionDownloadBytes = 0
+        sessionUploadBytes = 0
         store.saveTodayTraffic(todayRecord)
     }
 
@@ -93,6 +97,8 @@ final class NetworkMonitor {
                 upRate = Double(deltaTx) / elapsed
 
                 if deltaRx > 0 || deltaTx > 0 {
+                    sessionDownloadBytes &+= deltaRx
+                    sessionUploadBytes &+= deltaTx
                     todayRecord.downloadBytes &+= deltaRx
                     todayRecord.uploadBytes &+= deltaTx
                     store.saveTodayTraffic(todayRecord)
@@ -112,7 +118,9 @@ final class NetworkMonitor {
             cellularReceivedSinceBoot: current.cellularRxTotal,
             cellularSentSinceBoot: current.cellularTxTotal,
             todayDownloadBytes: todayRecord.downloadBytes,
-            todayUploadBytes: todayRecord.uploadBytes
+            todayUploadBytes: todayRecord.uploadBytes,
+            sessionDownloadBytes: sessionDownloadBytes,
+            sessionUploadBytes: sessionUploadBytes
         )
     }
 

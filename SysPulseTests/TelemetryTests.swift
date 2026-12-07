@@ -108,6 +108,12 @@ final class TelemetryTests: XCTestCase {
         XCTAssertEqual(MetricFormatters.percent(1.8, decimals: 0), "100%")
     }
 
+    func testMemoryGBFormatting() {
+        XCTAssertEqual(MetricFormatters.memoryGB(0), "0.00 GB")
+        XCTAssertEqual(MetricFormatters.memoryGB(1_073_741_824), "1.00 GB")
+        XCTAssertEqual(MetricFormatters.memoryGB(1_632_087_572), "1.52 GB")
+    }
+
     // MARK: - SharedSnapshotStore
 
     func testSharedSnapshotStoreRoundTrip() {
@@ -146,12 +152,16 @@ final class TelemetryTests: XCTestCase {
         XCTAssertEqual(L10n.tr("tab.about", fallback: "About"), "关于")
         XCTAssertEqual(L10n.tr("cpu.usage_title", fallback: "CPU Usage"), "CPU 占用率")
         XCTAssertEqual(L10n.tr("floating.section.title", fallback: "Global Floating Window"), "全局悬浮窗")
+        XCTAssertEqual(L10n.tr("floating.global_card.title", fallback: "Global Monitor (Live)"), "全局监控（实时）")
+        XCTAssertEqual(L10n.tr("floating.network.session_total", fallback: "Session Total"), "本次累计")
 
         L10n.setLanguage(.english)
         XCTAssertEqual(L10n.tr("tab.home", fallback: "Home"), "Home")
         XCTAssertEqual(L10n.tr("tab.about", fallback: "About"), "About")
         XCTAssertEqual(L10n.tr("cpu.usage_title", fallback: "CPU Usage"), "CPU Usage")
         XCTAssertEqual(L10n.tr("floating.section.title", fallback: "Global Floating Window"), "Global Floating Window")
+        XCTAssertEqual(L10n.tr("floating.global_card.title", fallback: "Global Monitor (Live)"), "Global Monitor (Live)")
+        XCTAssertEqual(L10n.tr("floating.network.session_total", fallback: "Session Total"), "Session Total")
     }
 
     // MARK: - Floating Window Metrics Persistence
@@ -258,7 +268,9 @@ final class TelemetryTests: XCTestCase {
             cellularReceivedSinceBoot: 0,
             cellularSentSinceBoot: 0,
             todayDownloadBytes: 1_250_000_000,
-            todayUploadBytes: 185_000_000
+            todayUploadBytes: 185_000_000,
+            sessionDownloadBytes: 186_200_000,
+            sessionUploadBytes: 12_400_000
         )
 
         let expectedSize = CGSize(
@@ -307,7 +319,7 @@ final class TelemetryTests: XCTestCase {
     @MainActor
     func testFloatingOverlayAdaptsBackgroundToLightAndDarkMode() {
         let lightSnap = FloatingOverlaySnapshot(
-            mode: .cpu,
+            mode: .global,
             colorScheme: .light,
             cpu: .empty,
             memory: .empty,
@@ -317,7 +329,7 @@ final class TelemetryTests: XCTestCase {
             device: .placeholder
         )
         let darkSnap = FloatingOverlaySnapshot(
-            mode: .cpu,
+            mode: .global,
             colorScheme: .dark,
             cpu: .empty,
             memory: .empty,
