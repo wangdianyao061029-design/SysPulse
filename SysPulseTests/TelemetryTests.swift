@@ -369,7 +369,10 @@ final class TelemetryTests: XCTestCase {
         controller.requiresLinearPlayback = true
         FloatingWindowManager.applyMinimalPlaybackControlsStyle(to: controller)
 
-        XCTAssertTrue(controller.requiresLinearPlayback)
+        // Ensure Media SampleBuffer PiP source is used (not VideoCall PiP, which closes on single tap).
+        XCTAssertTrue(controller.contentSource?.sampleBufferDisplayLayer === manager.displayLayer)
+        XCTAssertTrue(controller.contentSource?.sampleBufferPlaybackDelegate === manager)
+
         if controller.responds(to: NSSelectorFromString("controlsStyle")) {
             XCTAssertEqual(
                 controller.value(forKey: "controlsStyle") as? Int,
