@@ -1,6 +1,7 @@
 import XCTest
 import SwiftUI
 import UIKit
+import AVKit
 import AVFoundation
 import CoreMedia
 @testable import SysPulse
@@ -347,14 +348,20 @@ final class TelemetryTests: XCTestCase {
     }
 
     @MainActor
-    func testFloatingWindowManagerUsesFiniteNonLivestreamTimeRange() {
+    func testFloatingWindowManagerUsesControlFreeVideoCallPresentation() {
         let manager = FloatingWindowManager()
-        let range = manager.currentFinitePlaybackTimeRange()
-        XCTAssertTrue(range.start.isNumeric)
-        XCTAssertTrue(range.duration.isNumeric)
-        XCTAssertFalse(range.duration.isIndefinite)
-        XCTAssertFalse(range.duration.isPositiveInfinity)
-        XCTAssertGreaterThanOrEqual(range.duration.seconds, 86_400.0)
+        XCTAssertEqual(manager.preferredPiPContentSize, FloatingOverlaySnapshot.unifiedCanvasSize)
+        XCTAssertTrue(manager.videoCallRenderView.layer is AVSampleBufferDisplayLayer)
+        XCTAssertTrue(manager.videoCallRenderView.superview === manager.videoCallViewController.view)
+        XCTAssertEqual(manager.displayLayer.videoGravity, .resizeAspect)
+
+        manager.updateColorScheme(.dark)
+        XCTAssertEqual(manager.activeColorScheme, .dark)
+        XCTAssertNotNil(manager.videoCallViewController.view.backgroundColor)
+
+        manager.updateColorScheme(.light)
+        XCTAssertEqual(manager.activeColorScheme, .light)
+        XCTAssertNotNil(manager.videoCallViewController.view.backgroundColor)
     }
 
     @MainActor

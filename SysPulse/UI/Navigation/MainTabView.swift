@@ -40,17 +40,16 @@ struct MainTabView: View {
             floatingManager.updateColorScheme(newScheme)
         }
         .background(alignment: .bottomLeading) {
-            // Keeps AVSampleBufferDisplayLayer attached to an active UIWindow and observes live system appearance changes.
-            PiPSampleBufferHostView(
-                displayLayer: floatingManager.displayLayer,
-                onAttachedToWindow: {
-                    floatingManager.prepareHostLayerIfNeeded(engine: engine)
+            // Hosts the VideoCall PiP source anchor inside the active UIWindow and observes live system appearance changes.
+            PiPSourceAnchorView(
+                onAttachedToWindow: { anchorView in
+                    floatingManager.attachSourceAnchorView(anchorView, engine: engine)
                 },
                 onInterfaceStyleChanged: { style in
                     floatingManager.updateInterfaceStyle(style)
                 }
             )
-            .frame(width: 16, height: 9)
+            .frame(width: 38, height: 30)
             .opacity(0.01)
             .allowsHitTesting(false)
             .accessibilityHidden(true)

@@ -1,5 +1,4 @@
 import SwiftUI
-import AVFoundation
 import UIKit
 
 // MARK: - Immutable Snapshot for Floating Overlay Rendering
@@ -827,48 +826,40 @@ struct FloatingOverlayCardView: View {
     }
 }
 
-// MARK: - Hidden UIWindow Host View for AVSampleBufferDisplayLayer + Trait Observation
+// MARK: - Hidden UIWindow Anchor View for VideoCall PiP Source + Trait Observation
 
-struct PiPSampleBufferHostView: UIViewRepresentable {
-    let displayLayer: AVSampleBufferDisplayLayer
-    let onAttachedToWindow: () -> Void
+struct PiPSourceAnchorView: UIViewRepresentable {
+    let onAttachedToWindow: (UIView) -> Void
     let onInterfaceStyleChanged: (UIUserInterfaceStyle) -> Void
 
-    func makeUIView(context: Context) -> HostContainerView {
-        HostContainerView(
-            displayLayer: displayLayer,
+    func makeUIView(context: Context) -> AnchorContainerView {
+        AnchorContainerView(
             onAttachedToWindow: onAttachedToWindow,
             onInterfaceStyleChanged: onInterfaceStyleChanged
         )
     }
 
-    func updateUIView(_ uiView: HostContainerView, context: Context) {
+    func updateUIView(_ uiView: AnchorContainerView, context: Context) {
         uiView.onAttachedToWindow = onAttachedToWindow
         uiView.onInterfaceStyleChanged = onInterfaceStyleChanged
     }
 
-    final class HostContainerView: UIView {
-        private let displayLayer: AVSampleBufferDisplayLayer
-        var onAttachedToWindow: () -> Void
+    final class AnchorContainerView: UIView {
+        var onAttachedToWindow: (UIView) -> Void
         var onInterfaceStyleChanged: (UIUserInterfaceStyle) -> Void
         private var didNotifyAttach = false
 
         init(
-            displayLayer: AVSampleBufferDisplayLayer,
-            onAttachedToWindow: @escaping () -> Void,
+            onAttachedToWindow: @escaping (UIView) -> Void,
             onInterfaceStyleChanged: @escaping (UIUserInterfaceStyle) -> Void
         ) {
-            self.displayLayer = displayLayer
             self.onAttachedToWindow = onAttachedToWindow
             self.onInterfaceStyleChanged = onInterfaceStyleChanged
-            super.init(frame: CGRect(x: 0, y: 0, width: 16, height: 9))
+            super.init(frame: CGRect(x: 0, y: 0, width: 38, height: 30))
             backgroundColor = .clear
             isUserInteractionEnabled = false
-            displayLayer.videoGravity = .resizeAspect
-            displayLayer.preventsDisplaySleepDuringVideoPlayback = false
-            layer.addSublayer(displayLayer)
 
-            registerForTraitChanges([UITraitUserInterfaceStyle.self]) { (self: HostContainerView, _) in
+            registerForTraitChanges([UITraitUserInterfaceStyle.self]) { (self: AnchorContainerView, _) in
                 self.onInterfaceStyleChanged(self.traitCollection.userInterfaceStyle)
             }
         }
@@ -878,22 +869,16 @@ struct PiPSampleBufferHostView: UIViewRepresentable {
             fatalError("init(coder:) has not been implemented")
         }
 
-        override func layoutSubviews() {
-            super.layoutSubviews()
-            CATransaction.begin()
-            CATransaction.setDisableActions(true)
-            displayLayer.frame = bounds
-            CATransaction.commit()
-        }
-
         override func didMoveToWindow() {
             super.didMoveToWindow()
             if window != nil {
                 onInterfaceStyleChanged(traitCollection.userInterfaceStyle)
                 if !didNotifyAttach {
                     didNotifyAttach = true
-                    onAttachedToWindow()
+                    onAttachedToWindow(self)
                 }
+            } else {
+                didNotifyAttach = false
             }
         }
     }
