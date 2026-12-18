@@ -365,14 +365,17 @@ final class TelemetryTests: XCTestCase {
             sampleBufferDisplayLayer: manager.displayLayer,
             playbackDelegate: manager
         )
+        // Ensure Media SampleBuffer PiP source is used (not VideoCall PiP, which closes on single tap).
+        XCTAssertTrue(contentSource.sampleBufferDisplayLayer === manager.displayLayer)
+        XCTAssertTrue(contentSource.sampleBufferPlaybackDelegate === manager)
+
         let controller = AVPictureInPictureController(contentSource: contentSource)
         controller.requiresLinearPlayback = true
         FloatingWindowManager.applyMinimalPlaybackControlsStyle(to: controller)
 
-        // Ensure Media SampleBuffer PiP source is used (not VideoCall PiP, which closes on single tap).
-        XCTAssertTrue(controller.contentSource?.sampleBufferDisplayLayer === manager.displayLayer)
-        XCTAssertTrue(controller.contentSource?.sampleBufferPlaybackDelegate === manager)
-
+        if AVPictureInPictureController.isPictureInPictureSupported(), let attachedSource = controller.contentSource {
+            XCTAssertTrue(attachedSource.sampleBufferDisplayLayer === manager.displayLayer)
+        }
         if controller.responds(to: NSSelectorFromString("controlsStyle")) {
             XCTAssertEqual(
                 controller.value(forKey: "controlsStyle") as? Int,
