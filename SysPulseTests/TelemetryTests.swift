@@ -348,20 +348,35 @@ final class TelemetryTests: XCTestCase {
     }
 
     @MainActor
-    func testFloatingWindowManagerUsesControlFreeVideoCallPresentation() {
+    func testFloatingWindowManagerUsesFiniteNonLivestreamTimeRange() {
         let manager = FloatingWindowManager()
-        XCTAssertEqual(manager.preferredPiPContentSize, FloatingOverlaySnapshot.unifiedCanvasSize)
-        XCTAssertTrue(manager.videoCallRenderView.layer is AVSampleBufferDisplayLayer)
-        XCTAssertTrue(manager.videoCallRenderView.superview === manager.videoCallViewController.view)
-        XCTAssertEqual(manager.displayLayer.videoGravity, .resizeAspect)
+        let range = manager.currentFinitePlaybackTimeRange()
+        XCTAssertTrue(range.start.isNumeric)
+        XCTAssertTrue(range.duration.isNumeric)
+        XCTAssertFalse(range.duration.isIndefinite)
+        XCTAssertFalse(range.duration.isPositiveInfinity)
+        XCTAssertGreaterThanOrEqual(range.duration.seconds, 86_400.0)
+    }
 
-        manager.updateColorScheme(.dark)
-        XCTAssertEqual(manager.activeColorScheme, .dark)
-        XCTAssertNotNil(manager.videoCallViewController.view.backgroundColor)
+    @MainActor
+    func testFloatingWindowManagerAppliesMinimalPlaybackControlsStyleSafely() {
+        let manager = FloatingWindowManager()
+        let contentSource = AVPictureInPictureController.ContentSource(
+            sampleBufferDisplayLayer: manager.displayLayer,
+            playbackDelegate: manager
+        )
+        let controller = AVPictureInPictureController(contentSource: contentSource)
+        controller.requiresLinearPlayback = true
+        FloatingWindowManager.applyMinimalPlaybackControlsStyle(to: controller)
 
-        manager.updateColorScheme(.light)
-        XCTAssertEqual(manager.activeColorScheme, .light)
-        XCTAssertNotNil(manager.videoCallViewController.view.backgroundColor)
+        XCTAssertTrue(controller.requiresLinearPlayback)
+        if controller.responds(to: NSSelectorFromString("controlsStyle")) {
+            XCTAssertEqual(
+                controller.value(forKey: "controlsStyle") as? Int,
+                1,
+                "controlsStyle should be set to 1 to hide play/pause & progress bar while preserving tap-to-reveal and Close/Restore buttons"
+            )
+        }
     }
 
     @MainActor
