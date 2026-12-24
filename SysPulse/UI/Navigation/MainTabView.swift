@@ -40,7 +40,7 @@ struct MainTabView: View {
             floatingManager.updateColorScheme(newScheme)
         }
         .background(alignment: .bottomLeading) {
-            // Keeps AVSampleBufferDisplayLayer attached to an active UIWindow (5:4 aspect ratio) and observes live system appearance changes.
+            // Keeps AVSampleBufferDisplayLayer attached to an active UIWindow (561:319 aspect ratio) and observes live system appearance changes.
             PiPSampleBufferHostView(
                 displayLayer: floatingManager.displayLayer,
                 onAttachedToWindow: {
@@ -50,7 +50,7 @@ struct MainTabView: View {
                     floatingManager.updateInterfaceStyle(style)
                 }
             )
-            .frame(width: 38, height: 30)
+            .frame(width: 56, height: 32)
             .opacity(0.01)
             .allowsHitTesting(false)
             .accessibilityHidden(true)

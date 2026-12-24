@@ -5,8 +5,9 @@ import UIKit
 // MARK: - Immutable Snapshot for Floating Overlay Rendering
 
 struct FloatingOverlaySnapshot {
-    /// Unified 5:4 canvas size shared by Global Monitor and all 6 single-module floating windows.
-    static let unifiedCanvasSize = CGSize(width: 380, height: 304)
+    /// Unified 561×319 canvas size (exact 561:319 widescreen ratio; @2x = 1122×638 px)
+    /// shared by Global Monitor and all 6 single-module floating windows.
+    static let unifiedCanvasSize = CGSize(width: 561, height: 319)
 
     let mode: FloatingOverlayMode
     let selectedGlobalMetrics: [FloatingMetricItem]
@@ -133,7 +134,7 @@ private struct SolidProgressBar: View {
     let progress: Double
     let fillColor: Color
     let trackColor: Color
-    var height: CGFloat = 6
+    var height: CGFloat = 7
 
     private var clamped: Double {
         min(max(progress, 0), 1)
@@ -158,7 +159,7 @@ private struct SolidProgressBar: View {
     }
 }
 
-// MARK: - SwiftUI Canvas Rendered into PiP Frames (Unified 380x304, Light/Dark Adaptive)
+// MARK: - SwiftUI Canvas Rendered into PiP Frames (Unified 561×319, Light/Dark Adaptive)
 
 struct FloatingOverlayCardView: View {
     let snapshot: FloatingOverlaySnapshot
@@ -195,7 +196,7 @@ struct FloatingOverlayCardView: View {
         .environment(\.locale, snapshot.appLanguage.locale)
     }
 
-    // MARK: - 1. Global Monitor Card (Exact Requested Layout + Customizable Metrics)
+    // MARK: - 1. Global Monitor Card (561×319 Widescreen Layout + Customizable Metrics)
 
     private var globalMonitorCard: some View {
         let selected = Set(snapshot.selectedGlobalMetrics)
@@ -209,27 +210,27 @@ struct FloatingOverlayCardView: View {
 
         return VStack(alignment: .leading, spacing: hasExtraStrip ? 6 : 8) {
             // Top Header: Left = 全局监控（实时） | Right = Thermometer + Thermal Status + Timestamp
-            HStack(spacing: 6) {
+            HStack(spacing: 8) {
                 Text(L10n.tr("floating.global_card.title", fallback: "Global Monitor (Live)"))
-                    .font(.system(size: 13, weight: .bold))
+                    .font(.system(size: 16, weight: .bold))
                     .foregroundStyle(palette.primaryText)
                     .lineLimit(1)
 
-                Spacer(minLength: 6)
+                Spacer(minLength: 8)
 
                 if showThermal {
-                    HStack(spacing: 3) {
+                    HStack(spacing: 4) {
                         Image(systemName: snapshot.thermalLevel.symbolName)
-                            .font(.system(size: 11, weight: .semibold))
+                            .font(.system(size: 13.5, weight: .semibold))
                         Text(snapshot.thermalLevel.title)
-                            .font(.system(size: 11, weight: .semibold))
+                            .font(.system(size: 13.5, weight: .semibold))
                     }
                     .foregroundStyle(palette.thermalColor(for: snapshot.thermalLevel))
                     .lineLimit(1)
                 }
 
                 Text(MetricFormatters.timeOfDay(snapshot.timestamp))
-                    .font(.system(size: 10.5, weight: .medium))
+                    .font(.system(size: 12.5, weight: .medium))
                     .monospacedDigit()
                     .foregroundStyle(palette.tertiaryText)
                     .lineLimit(1)
@@ -242,29 +243,29 @@ struct FloatingOverlayCardView: View {
 
             // Lower Section: Left = 5 Memory Categories | Right = Network (Session Total + Live Speed)
             if showMemory || showNetwork {
-                HStack(alignment: .top, spacing: 8) {
+                HStack(alignment: .top, spacing: 10) {
                     if showMemory {
                         memoryFiveRowPanel(compact: hasExtraStrip)
                             .frame(maxWidth: .infinity)
                     }
                     if showNetwork {
                         networkDualBlockPanel(compact: hasExtraStrip)
-                            .frame(width: showMemory ? 132 : nil)
-                            .frame(maxWidth: showMemory ? 132 : .infinity)
+                            .frame(width: showMemory ? 196 : nil)
+                            .frame(maxWidth: showMemory ? 196 : .infinity)
                     }
                 }
             }
 
             // Optional Extra Strip if user also toggled Storage or Uptime in Displayed Metrics
             if hasExtraStrip {
-                HStack(spacing: 8) {
+                HStack(spacing: 12) {
                     if showStorage {
-                        HStack(spacing: 4) {
+                        HStack(spacing: 5) {
                             Image(systemName: "internaldrive")
-                                .font(.system(size: 9.5, weight: .semibold))
+                                .font(.system(size: 11.5, weight: .semibold))
                                 .foregroundStyle(palette.accentCyan)
                             Text("\(L10n.tr("floating.metric.storage_short", fallback: "Storage")) \(MetricFormatters.percent(snapshot.storage.usageRatio, decimals: 1)) · \(L10n.tr("common.available", fallback: "Avail")) \(MetricFormatters.storage(snapshot.storage.availableImportantBytes))")
-                                .font(.system(size: 9.5, weight: .medium))
+                                .font(.system(size: 11.5, weight: .medium))
                                 .monospacedDigit()
                                 .foregroundStyle(palette.secondaryText)
                                 .lineLimit(1)
@@ -274,12 +275,12 @@ struct FloatingOverlayCardView: View {
                     }
 
                     if showUptime {
-                        HStack(spacing: 4) {
+                        HStack(spacing: 5) {
                             Image(systemName: "clock")
-                                .font(.system(size: 9.5, weight: .semibold))
+                                .font(.system(size: 11.5, weight: .semibold))
                                 .foregroundStyle(palette.accentBlue)
                             Text(MetricFormatters.uptime(snapshot.device.uptime))
-                                .font(.system(size: 9.5, weight: .medium))
+                                .font(.system(size: 11.5, weight: .medium))
                                 .monospacedDigit()
                                 .foregroundStyle(palette.secondaryText)
                                 .lineLimit(1)
@@ -287,14 +288,14 @@ struct FloatingOverlayCardView: View {
                         }
                     }
                 }
-                .padding(.horizontal, 10)
-                .padding(.vertical, 5)
-                .background(palette.tileBackground, in: RoundedRectangle(cornerRadius: 8, style: .continuous))
+                .padding(.horizontal, 12)
+                .padding(.vertical, 5.5)
+                .background(palette.tileBackground, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
             }
 
             Spacer(minLength: 0)
         }
-        .padding(.horizontal, 12)
+        .padding(.horizontal, 16)
         .padding(.vertical, 10)
     }
 
@@ -319,16 +320,18 @@ struct FloatingOverlayCardView: View {
         }
     }
 
-    private func cpuSixCorePanel(compact: Bool) -> some View {
+    private func cpuSixCorePanel(compact: Bool, expanded: Bool = false) -> some View {
         let rows = buildSixCoreRows()
         let prefix = L10n.tr("floating.cpu.core_prefix", fallback: "Core #")
-        let labelWidth: CGFloat = snapshot.appLanguage == .simplifiedChinese ? 34 : 46
+        let fontSize: CGFloat = expanded ? 14 : (compact ? 11.5 : 12.5)
+        let labelWidth: CGFloat = snapshot.appLanguage == .simplifiedChinese ? (expanded ? 48 : 42) : (expanded ? 64 : 56)
+        let percentWidth: CGFloat = expanded ? 54 : 48
 
-        return VStack(alignment: .leading, spacing: compact ? 3.5 : 4.5) {
+        return VStack(alignment: .leading, spacing: expanded ? 14 : (compact ? 3.5 : 4.5)) {
             ForEach(rows) { row in
-                HStack(spacing: 6) {
+                HStack(spacing: 8) {
                     Text("\(prefix)\(row.id)")
-                        .font(.system(size: 10.5, weight: .semibold))
+                        .font(.system(size: fontSize, weight: .semibold))
                         .monospacedDigit()
                         .foregroundStyle(palette.primaryText)
                         .frame(width: labelWidth, alignment: .leading)
@@ -336,24 +339,25 @@ struct FloatingOverlayCardView: View {
                         .minimumScaleFactor(0.8)
 
                     Text(MetricFormatters.percent(row.usage, decimals: 1))
-                        .font(.system(size: 10.5, weight: .medium))
+                        .font(.system(size: fontSize, weight: .medium))
                         .monospacedDigit()
                         .foregroundStyle(palette.secondaryText)
-                        .frame(width: 40, alignment: .trailing)
+                        .frame(width: percentWidth, alignment: .trailing)
                         .lineLimit(1)
 
                     SolidProgressBar(
                         progress: row.usage,
                         fillColor: row.isPerformance ? palette.accentIndigo : palette.accentBlue,
                         trackColor: palette.progressTrack,
-                        height: compact ? 5.5 : 6.5
+                        height: expanded ? 9.5 : (compact ? 6.5 : 8)
                     )
                 }
             }
         }
-        .padding(.horizontal, 10)
-        .padding(.vertical, compact ? 7 : 8)
-        .background(palette.tileBackground, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+        .padding(.horizontal, 12)
+        .padding(.vertical, expanded ? 14 : (compact ? 6 : 8))
+        .frame(maxWidth: .infinity, maxHeight: expanded ? .infinity : nil, alignment: .center)
+        .background(palette.tileBackground, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
     }
 
     // MARK: - Memory 5-Row Category Panel (Purple/Blue/Orange/Cyan/Gray)
@@ -401,20 +405,23 @@ struct FloatingOverlayCardView: View {
         ]
     }
 
-    private func memoryFiveRowPanel(compact: Bool) -> some View {
+    private func memoryFiveRowPanel(compact: Bool, expanded: Bool = false) -> some View {
         let total = max(Double(snapshot.memory.totalBytes), 1)
         let rows = memoryCategories()
-        let labelWidth: CGFloat = snapshot.appLanguage == .simplifiedChinese ? 36 : 46
+        let fontSize: CGFloat = expanded ? 14 : (compact ? 11.5 : 12.5)
+        let valueSize: CGFloat = expanded ? 13.5 : (compact ? 11 : 12)
+        let labelWidth: CGFloat = snapshot.appLanguage == .simplifiedChinese ? (expanded ? 48 : 44) : (expanded ? 80 : 68)
+        let valueWidth: CGFloat = expanded ? 66 : 58
 
-        return VStack(alignment: .leading, spacing: compact ? 5 : 7) {
+        return VStack(alignment: .leading, spacing: expanded ? 16 : (compact ? 4.5 : 6.5)) {
             ForEach(rows) { row in
-                HStack(spacing: 5) {
+                HStack(spacing: 7) {
                     Circle()
                         .fill(row.color)
-                        .frame(width: 6.5, height: 6.5)
+                        .frame(width: expanded ? 9 : (compact ? 7 : 8), height: expanded ? 9 : (compact ? 7 : 8))
 
                     Text(row.label)
-                        .font(.system(size: 10.5, weight: .medium))
+                        .font(.system(size: fontSize, weight: .medium))
                         .foregroundStyle(palette.primaryText)
                         .frame(width: labelWidth, alignment: .leading)
                         .lineLimit(1)
@@ -424,84 +431,103 @@ struct FloatingOverlayCardView: View {
                         progress: Double(row.bytes) / total,
                         fillColor: row.color,
                         trackColor: palette.progressTrack,
-                        height: compact ? 5.5 : 6.5
+                        height: expanded ? 9.5 : (compact ? 6.5 : 8)
                     )
 
                     Text(MetricFormatters.memoryGB(row.bytes))
-                        .font(.system(size: 10, weight: .semibold))
+                        .font(.system(size: valueSize, weight: .semibold))
                         .monospacedDigit()
                         .foregroundStyle(palette.secondaryText)
-                        .frame(width: 48, alignment: .trailing)
+                        .frame(width: valueWidth, alignment: .trailing)
                         .lineLimit(1)
                         .minimumScaleFactor(0.8)
                 }
             }
         }
-        .padding(.horizontal, 10)
-        .padding(.vertical, compact ? 7 : 9)
-        .background(palette.tileBackground, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+        .padding(.horizontal, 12)
+        .padding(.vertical, expanded ? 14 : (compact ? 6.5 : 8.5))
+        .frame(maxWidth: .infinity, maxHeight: expanded ? .infinity : nil, alignment: .center)
+        .background(palette.tileBackground, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
     }
 
     // MARK: - Network Right-Hand Dual Blocks (本次累计 + 实时速率)
 
     private func networkDualBlockPanel(compact: Bool) -> some View {
-        VStack(alignment: .leading, spacing: compact ? 5 : 7) {
+        let titleSize: CGFloat = compact ? 10.5 : 11.5
+        let valueSize: CGFloat = compact ? 12 : 13.5
+        let arrowSize: CGFloat = compact ? 10.5 : 11.5
+
+        return VStack(alignment: .leading, spacing: compact ? 5 : 7) {
             // Block 1: 本次累计
-            VStack(alignment: .leading, spacing: compact ? 3 : 4) {
+            VStack(alignment: .leading, spacing: compact ? 2.5 : 4) {
                 Text(L10n.tr("floating.network.session_total", fallback: "Session Total"))
-                    .font(.system(size: 10, weight: .semibold))
+                    .font(.system(size: titleSize, weight: .semibold))
                     .foregroundStyle(palette.secondaryText)
                     .lineLimit(1)
 
                 networkArrowLine(
                     symbol: "arrow.up",
                     tint: palette.accentGreen,
-                    value: MetricFormatters.dataVolume(snapshot.network.sessionUploadBytes)
+                    value: MetricFormatters.dataVolume(snapshot.network.sessionUploadBytes),
+                    arrowSize: arrowSize,
+                    valueSize: valueSize
                 )
                 networkArrowLine(
                     symbol: "arrow.down",
                     tint: palette.accentBlue,
-                    value: MetricFormatters.dataVolume(snapshot.network.sessionDownloadBytes)
+                    value: MetricFormatters.dataVolume(snapshot.network.sessionDownloadBytes),
+                    arrowSize: arrowSize,
+                    valueSize: valueSize
                 )
             }
             .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(.horizontal, 9)
-            .padding(.vertical, compact ? 5.5 : 7)
-            .background(palette.tileBackground, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+            .padding(.horizontal, 12)
+            .padding(.vertical, compact ? 5.5 : 7.5)
+            .background(palette.tileBackground, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
 
             // Block 2: 实时速率
-            VStack(alignment: .leading, spacing: compact ? 3 : 4) {
+            VStack(alignment: .leading, spacing: compact ? 2.5 : 4) {
                 Text(L10n.tr("floating.network.realtime_speed", fallback: "Live Speed"))
-                    .font(.system(size: 10, weight: .semibold))
+                    .font(.system(size: titleSize, weight: .semibold))
                     .foregroundStyle(palette.secondaryText)
                     .lineLimit(1)
 
                 networkArrowLine(
                     symbol: "arrow.up",
                     tint: palette.accentGreen,
-                    value: MetricFormatters.speed(snapshot.network.uploadBytesPerSec, unit: snapshot.speedUnit)
+                    value: MetricFormatters.speed(snapshot.network.uploadBytesPerSec, unit: snapshot.speedUnit),
+                    arrowSize: arrowSize,
+                    valueSize: valueSize
                 )
                 networkArrowLine(
                     symbol: "arrow.down",
                     tint: palette.accentBlue,
-                    value: MetricFormatters.speed(snapshot.network.downloadBytesPerSec, unit: snapshot.speedUnit)
+                    value: MetricFormatters.speed(snapshot.network.downloadBytesPerSec, unit: snapshot.speedUnit),
+                    arrowSize: arrowSize,
+                    valueSize: valueSize
                 )
             }
             .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(.horizontal, 9)
-            .padding(.vertical, compact ? 5.5 : 7)
-            .background(palette.tileBackground, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+            .padding(.horizontal, 12)
+            .padding(.vertical, compact ? 5.5 : 7.5)
+            .background(palette.tileBackground, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
         }
     }
 
-    private func networkArrowLine(symbol: String, tint: Color, value: String) -> some View {
-        HStack(spacing: 4) {
+    private func networkArrowLine(
+        symbol: String,
+        tint: Color,
+        value: String,
+        arrowSize: CGFloat = 11.5,
+        valueSize: CGFloat = 13.5
+    ) -> some View {
+        HStack(spacing: 6) {
             Image(systemName: symbol)
-                .font(.system(size: 9.5, weight: .bold))
+                .font(.system(size: arrowSize, weight: .bold))
                 .foregroundStyle(tint)
-                .frame(width: 10)
+                .frame(width: arrowSize + 2)
             Text(value)
-                .font(.system(size: 11, weight: .semibold))
+                .font(.system(size: valueSize, weight: .semibold))
                 .monospacedDigit()
                 .foregroundStyle(palette.primaryText)
                 .lineLimit(1)
@@ -509,22 +535,22 @@ struct FloatingOverlayCardView: View {
         }
     }
 
-    // MARK: - Single-Module Standard Wrapper (Unified 380x304)
+    // MARK: - Single-Module Standard Wrapper (Unified 561×319)
 
     @ViewBuilder
     private func moduleWrapper<Content: View>(@ViewBuilder content: () -> Content) -> some View {
-        VStack(alignment: .leading, spacing: 10) {
-            HStack(spacing: 6) {
+        VStack(alignment: .leading, spacing: 12) {
+            HStack(spacing: 8) {
                 Image(systemName: snapshot.mode.symbolName)
-                    .font(.system(size: 12, weight: .semibold))
+                    .font(.system(size: 15, weight: .semibold))
                     .foregroundStyle(palette.accentBlue)
                 Text(snapshot.mode.title)
-                    .font(.system(size: 13, weight: .bold))
+                    .font(.system(size: 16, weight: .bold))
                     .foregroundStyle(palette.primaryText)
                     .lineLimit(1)
                 Spacer(minLength: 8)
                 Text(MetricFormatters.timeOfDay(snapshot.timestamp))
-                    .font(.system(size: 10.5, weight: .medium))
+                    .font(.system(size: 13, weight: .medium))
                     .monospacedDigit()
                     .foregroundStyle(palette.tertiaryText)
             }
@@ -532,40 +558,40 @@ struct FloatingOverlayCardView: View {
             content()
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         }
-        .padding(.horizontal, 14)
-        .padding(.vertical, 12)
+        .padding(.horizontal, 18)
+        .padding(.vertical, 14)
     }
 
-    // MARK: - 2. Device & Uptime Single Module
+    // MARK: - 2. Device & Uptime Single Module (561×319)
 
     private var deviceContent: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            VStack(alignment: .leading, spacing: 5) {
+        VStack(alignment: .leading, spacing: 12) {
+            VStack(alignment: .leading, spacing: 6) {
                 HStack(alignment: .firstTextBaseline) {
                     Text(snapshot.device.marketingName)
-                        .font(.title2.weight(.bold))
+                        .font(.system(size: 26, weight: .bold))
                         .lineLimit(1)
-                    Spacer(minLength: 6)
+                    Spacer(minLength: 8)
                     Text("\(snapshot.device.osName) \(snapshot.device.osVersion)")
-                        .font(.subheadline.weight(.semibold))
+                        .font(.system(size: 16, weight: .semibold))
                         .foregroundStyle(palette.accentBlue)
                 }
 
                 Text("\(snapshot.device.spec.chipName) · \(snapshot.device.spec.processNode)")
-                    .font(.subheadline)
+                    .font(.system(size: 16, weight: .medium))
                     .foregroundStyle(palette.secondaryText)
                     .lineLimit(1)
 
                 Text("\(snapshot.device.spec.cpuSummary) · \(snapshot.device.spec.gpuSummary)")
-                    .font(.caption)
+                    .font(.system(size: 14))
                     .foregroundStyle(palette.tertiaryText)
                     .lineLimit(1)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(12)
-            .background(palette.tileBackground, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+            .padding(16)
+            .background(palette.tileBackground, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
 
-            HStack(spacing: 10) {
+            HStack(spacing: 12) {
                 statCard(
                     title: L10n.tr("device.uptime", fallback: "Uptime"),
                     value: MetricFormatters.uptime(snapshot.device.uptime),
@@ -580,95 +606,108 @@ struct FloatingOverlayCardView: View {
         }
     }
 
-    // MARK: - 3. Dedicated CPU Single Module
+    // MARK: - 3. Dedicated CPU Single Module (561×319 Widescreen Split)
 
     private var cpuContent: some View {
         let cpu = snapshot.cpu
         let tint = MetricTint.cpu(cpu.totalUsage)
 
-        return VStack(alignment: .leading, spacing: 10) {
-            HStack(spacing: 12) {
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(MetricFormatters.percent(cpu.totalUsage, decimals: 1))
-                        .font(.title.weight(.bold))
-                        .monospacedDigit()
-                        .foregroundStyle(tint)
-                    Text(cpu.topologyDescription)
-                        .font(.caption)
-                        .foregroundStyle(palette.secondaryText)
-                        .lineLimit(1)
-                }
+        return HStack(alignment: .top, spacing: 12) {
+            VStack(alignment: .leading, spacing: 10) {
+                Text(MetricFormatters.percent(cpu.totalUsage, decimals: 1))
+                    .font(.system(size: 36, weight: .bold))
+                    .monospacedDigit()
+                    .foregroundStyle(tint)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.8)
+
+                Text(cpu.topologyDescription)
+                    .font(.system(size: 13))
+                    .foregroundStyle(palette.secondaryText)
+                    .lineLimit(2)
 
                 Spacer(minLength: 6)
 
-                VStack(alignment: .trailing, spacing: 4) {
-                    Text("\(L10n.tr("cpu.user", fallback: "User")) \(MetricFormatters.percent(cpu.userUsage, decimals: 1))")
+                VStack(alignment: .leading, spacing: 6) {
+                    Text("\(L10n.tr("cpu.user", fallback: "User"))  \(MetricFormatters.percent(cpu.userUsage, decimals: 1))")
                         .foregroundStyle(palette.accentBlue)
-                    Text("\(L10n.tr("cpu.system", fallback: "System")) \(MetricFormatters.percent(cpu.systemUsage, decimals: 1))")
+                    Text("\(L10n.tr("cpu.system", fallback: "System"))  \(MetricFormatters.percent(cpu.systemUsage, decimals: 1))")
                         .foregroundStyle(palette.accentOrange)
-                    Text("\(L10n.tr("cpu.idle", fallback: "Idle")) \(MetricFormatters.percent(cpu.idleUsage, decimals: 1))")
+                    Text("\(L10n.tr("cpu.idle", fallback: "Idle"))  \(MetricFormatters.percent(cpu.idleUsage, decimals: 1))")
                         .foregroundStyle(palette.secondaryText)
                 }
-                .font(.caption.weight(.semibold))
+                .font(.system(size: 13.5, weight: .semibold))
                 .monospacedDigit()
             }
-            .padding(12)
-            .background(palette.tileBackground, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+            .padding(14)
+            .frame(width: 186, maxHeight: .infinity, alignment: .topLeading)
+            .background(palette.tileBackground, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
 
-            cpuSixCorePanel(compact: false)
+            cpuSixCorePanel(compact: false, expanded: true)
         }
     }
 
-    // MARK: - 4. Dedicated Memory Single Module
+    // MARK: - 4. Dedicated Memory Single Module (561×319 Widescreen Split)
 
     private var memoryContent: some View {
         let mem = snapshot.memory
         let tint = MetricTint.memory(mem.usageRatio)
 
-        return VStack(alignment: .leading, spacing: 10) {
-            VStack(alignment: .leading, spacing: 8) {
-                HStack(alignment: .firstTextBaseline) {
-                    Text(MetricFormatters.percent(mem.usageRatio, decimals: 1))
-                        .font(.title.weight(.bold))
-                        .monospacedDigit()
-                        .foregroundStyle(tint)
-                    Spacer()
-                    Text("\(MetricFormatters.memory(mem.usedBytes)) / \(MetricFormatters.memory(mem.totalBytes))")
-                        .font(.subheadline.weight(.semibold))
-                        .monospacedDigit()
-                        .foregroundStyle(palette.secondaryText)
-                }
+        return HStack(alignment: .top, spacing: 12) {
+            VStack(alignment: .leading, spacing: 10) {
+                Text(MetricFormatters.percent(mem.usageRatio, decimals: 1))
+                    .font(.system(size: 36, weight: .bold))
+                    .monospacedDigit()
+                    .foregroundStyle(tint)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.8)
 
                 SolidProgressBar(
                     progress: mem.usageRatio,
                     fillColor: tint,
                     trackColor: palette.progressTrack,
-                    height: 8
+                    height: 10
                 )
-            }
-            .padding(12)
-            .background(palette.tileBackground, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
 
-            memoryFiveRowPanel(compact: false)
+                Text("\(MetricFormatters.memory(mem.usedBytes)) / \(MetricFormatters.memory(mem.totalBytes))")
+                    .font(.system(size: 14, weight: .semibold))
+                    .monospacedDigit()
+                    .foregroundStyle(palette.primaryText)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.8)
+
+                Spacer(minLength: 4)
+
+                Text("\(L10n.tr("common.available", fallback: "Available")): \(MetricFormatters.memory(mem.availableBytes))")
+                    .font(.system(size: 13, weight: .medium))
+                    .monospacedDigit()
+                    .foregroundStyle(palette.secondaryText)
+                    .lineLimit(1)
+            }
+            .padding(14)
+            .frame(width: 186, maxHeight: .infinity, alignment: .topLeading)
+            .background(palette.tileBackground, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+
+            memoryFiveRowPanel(compact: false, expanded: true)
         }
     }
 
-    // MARK: - 5. Dedicated Storage Single Module
+    // MARK: - 5. Dedicated Storage Single Module (561×319)
 
     private var storageContent: some View {
         let storage = snapshot.storage
         let tint = MetricTint.storage(storage.usageRatio)
 
-        return VStack(alignment: .leading, spacing: 12) {
-            VStack(alignment: .leading, spacing: 10) {
+        return VStack(alignment: .leading, spacing: 14) {
+            VStack(alignment: .leading, spacing: 12) {
                 HStack(alignment: .firstTextBaseline) {
                     Text(MetricFormatters.percent(storage.usageRatio, decimals: 1))
-                        .font(.largeTitle.weight(.bold))
+                        .font(.system(size: 38, weight: .bold))
                         .monospacedDigit()
                         .foregroundStyle(tint)
                     Spacer()
                     Text("\(L10n.tr("common.total", fallback: "Total")): \(MetricFormatters.storage(storage.totalBytes))")
-                        .font(.subheadline.weight(.semibold))
+                        .font(.system(size: 17, weight: .semibold))
                         .monospacedDigit()
                         .foregroundStyle(palette.secondaryText)
                 }
@@ -677,13 +716,13 @@ struct FloatingOverlayCardView: View {
                     progress: storage.usageRatio,
                     fillColor: tint,
                     trackColor: palette.progressTrack,
-                    height: 9
+                    height: 11
                 )
             }
-            .padding(14)
-            .background(palette.tileBackground, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+            .padding(16)
+            .background(palette.tileBackground, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
 
-            HStack(spacing: 8) {
+            HStack(spacing: 12) {
                 statCard(
                     title: L10n.tr("common.used", fallback: "Used"),
                     value: MetricFormatters.storage(storage.usedBytes),
@@ -703,26 +742,26 @@ struct FloatingOverlayCardView: View {
         }
     }
 
-    // MARK: - 6. Dedicated Thermal State Single Module
+    // MARK: - 6. Dedicated Thermal State Single Module (561×319)
 
     private var thermalContent: some View {
         let thermalColor = palette.thermalColor(for: snapshot.thermalLevel)
 
-        return VStack(alignment: .leading, spacing: 12) {
-            VStack(alignment: .leading, spacing: 10) {
-                HStack(spacing: 10) {
+        return VStack(alignment: .leading, spacing: 14) {
+            VStack(alignment: .leading, spacing: 12) {
+                HStack(spacing: 12) {
                     Image(systemName: snapshot.thermalLevel.symbolName)
-                        .font(.largeTitle.weight(.semibold))
+                        .font(.system(size: 34, weight: .semibold))
                         .foregroundStyle(thermalColor)
 
                     Text(snapshot.thermalLevel.title)
-                        .font(.title.weight(.bold))
+                        .font(.system(size: 32, weight: .bold))
                         .foregroundStyle(thermalColor)
 
                     Spacer()
 
                     Text("\(L10n.tr("floating.metric.cpu_short", fallback: "CPU")) \(MetricFormatters.percent(snapshot.cpu.totalUsage, decimals: 1))")
-                        .font(.subheadline.weight(.semibold))
+                        .font(.system(size: 17, weight: .semibold))
                         .monospacedDigit()
                         .foregroundStyle(palette.secondaryText)
                 }
@@ -731,99 +770,107 @@ struct FloatingOverlayCardView: View {
                     progress: Double(snapshot.thermalLevel.rawValue + 1) / 4.0,
                     fillColor: thermalColor,
                     trackColor: palette.progressTrack,
-                    height: 9
+                    height: 11
                 )
             }
-            .padding(14)
-            .background(palette.tileBackground, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+            .padding(16)
+            .background(palette.tileBackground, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
 
             Text(snapshot.thermalLevel.explanation)
-                .font(.subheadline)
+                .font(.system(size: 16))
                 .foregroundStyle(palette.secondaryText)
                 .lineLimit(3)
                 .frame(maxWidth: .infinity, alignment: .leading)
-                .padding(14)
-                .background(palette.tileBackground, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+                .padding(16)
+                .background(palette.tileBackground, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
         }
     }
 
-    // MARK: - 7. Dedicated Network Single Module
+    // MARK: - 7. Dedicated Network Single Module (561×319)
 
     private var networkContent: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            HStack(spacing: 10) {
-                VStack(alignment: .leading, spacing: 6) {
+        VStack(alignment: .leading, spacing: 14) {
+            HStack(spacing: 14) {
+                VStack(alignment: .leading, spacing: 10) {
                     Text(L10n.tr("floating.network.realtime_speed", fallback: "Live Speed"))
-                        .font(.caption.weight(.semibold))
+                        .font(.system(size: 14, weight: .semibold))
                         .foregroundStyle(palette.secondaryText)
                     networkArrowLine(
                         symbol: "arrow.up",
                         tint: palette.accentGreen,
-                        value: MetricFormatters.speed(snapshot.network.uploadBytesPerSec, unit: snapshot.speedUnit)
+                        value: MetricFormatters.speed(snapshot.network.uploadBytesPerSec, unit: snapshot.speedUnit),
+                        arrowSize: 16,
+                        valueSize: 22
                     )
                     networkArrowLine(
                         symbol: "arrow.down",
                         tint: palette.accentBlue,
-                        value: MetricFormatters.speed(snapshot.network.downloadBytesPerSec, unit: snapshot.speedUnit)
+                        value: MetricFormatters.speed(snapshot.network.downloadBytesPerSec, unit: snapshot.speedUnit),
+                        arrowSize: 16,
+                        valueSize: 22
                     )
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
-                .padding(12)
-                .background(palette.tileBackground, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+                .padding(16)
+                .background(palette.tileBackground, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
 
-                VStack(alignment: .leading, spacing: 6) {
+                VStack(alignment: .leading, spacing: 10) {
                     Text(L10n.tr("floating.network.session_total", fallback: "Session Total"))
-                        .font(.caption.weight(.semibold))
+                        .font(.system(size: 14, weight: .semibold))
                         .foregroundStyle(palette.secondaryText)
                     networkArrowLine(
                         symbol: "arrow.up",
                         tint: palette.accentGreen,
-                        value: MetricFormatters.dataVolume(snapshot.network.sessionUploadBytes)
+                        value: MetricFormatters.dataVolume(snapshot.network.sessionUploadBytes),
+                        arrowSize: 16,
+                        valueSize: 22
                     )
                     networkArrowLine(
                         symbol: "arrow.down",
                         tint: palette.accentBlue,
-                        value: MetricFormatters.dataVolume(snapshot.network.sessionDownloadBytes)
+                        value: MetricFormatters.dataVolume(snapshot.network.sessionDownloadBytes),
+                        arrowSize: 16,
+                        valueSize: 22
                     )
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
-                .padding(12)
-                .background(palette.tileBackground, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+                .padding(16)
+                .background(palette.tileBackground, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
             }
 
             HStack {
                 Label(snapshot.network.interfaceType.title, systemImage: snapshot.network.interfaceType.symbolName)
-                    .font(.subheadline.weight(.semibold))
+                    .font(.system(size: 16, weight: .semibold))
                     .foregroundStyle(palette.accentBlue)
                 Spacer()
                 Text("\(L10n.tr("network.today_traffic", fallback: "Today")): ↓ \(MetricFormatters.dataVolume(snapshot.network.todayDownloadBytes))  ↑ \(MetricFormatters.dataVolume(snapshot.network.todayUploadBytes))")
-                    .font(.caption)
+                    .font(.system(size: 15))
                     .monospacedDigit()
                     .foregroundStyle(palette.secondaryText)
                     .lineLimit(1)
                     .minimumScaleFactor(0.8)
             }
-            .padding(12)
-            .background(palette.tileBackground, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+            .padding(15)
+            .background(palette.tileBackground, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
         }
     }
 
     private func statCard(title: String, value: String, tint: Color) -> some View {
-        VStack(alignment: .leading, spacing: 4) {
+        VStack(alignment: .leading, spacing: 6) {
             Text(title)
-                .font(.caption2)
+                .font(.system(size: 13, weight: .semibold))
                 .foregroundStyle(tint)
                 .lineLimit(1)
             Text(value)
-                .font(.subheadline.weight(.bold))
+                .font(.system(size: 18, weight: .bold))
                 .monospacedDigit()
                 .foregroundStyle(palette.primaryText)
                 .lineLimit(1)
                 .minimumScaleFactor(0.75)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(10)
-        .background(palette.tileBackground, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+        .padding(14)
+        .background(palette.tileBackground, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
     }
 }
 
@@ -861,7 +908,7 @@ struct PiPSampleBufferHostView: UIViewRepresentable {
             self.displayLayer = displayLayer
             self.onAttachedToWindow = onAttachedToWindow
             self.onInterfaceStyleChanged = onInterfaceStyleChanged
-            super.init(frame: CGRect(x: 0, y: 0, width: 38, height: 30))
+            super.init(frame: CGRect(x: 0, y: 0, width: 56, height: 32))
             backgroundColor = .clear
             isUserInteractionEnabled = false
             displayLayer.videoGravity = .resizeAspect

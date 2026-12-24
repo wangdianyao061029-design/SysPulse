@@ -1,39 +1,48 @@
 import SwiftUI
 
-/// Pure system-native floating popover with secondary navigation menus for Refresh Interval and Speed Unit.
-struct QuickSettingsPopoverView: View {
+/// Pure system-native floating menu (zero surrounding popover frame) with two secondary submenus:
+/// Refresh Interval and Network Speed Unit.
+struct QuickSettingsMenu: View {
     @Bindable var engine: SystemTelemetryEngine
 
     var body: some View {
         let _ = engine.appLanguage
 
-        NavigationStack {
-            Form {
-                Section {
-                    Picker(
-                        L10n.tr("settings.interval", fallback: "Refresh Interval"),
-                        selection: $engine.refreshInterval
-                    ) {
-                        ForEach(RefreshIntervalOption.allCases) { option in
-                            Text(option.label).tag(option)
-                        }
+        Menu {
+            Menu {
+                Picker(
+                    L10n.tr("settings.interval", fallback: "Refresh Interval"),
+                    selection: $engine.refreshInterval
+                ) {
+                    ForEach(RefreshIntervalOption.allCases) { option in
+                        Text(option.label).tag(option)
                     }
-                    .pickerStyle(.navigationLink)
-
-                    Picker(
-                        L10n.tr("settings.unit_speed", fallback: "Network Speed Unit"),
-                        selection: $engine.speedUnit
-                    ) {
-                        ForEach(SpeedUnitPreference.allCases) { unit in
-                            Text(unit.title).tag(unit)
-                        }
-                    }
-                    .pickerStyle(.navigationLink)
                 }
+                .pickerStyle(.inline)
+            } label: {
+                Text(L10n.tr("settings.interval", fallback: "Refresh Interval"))
+                Text(engine.refreshInterval.label)
+                Image(systemName: "timer")
             }
-            .navigationTitle(L10n.tr("quick_settings.title", fallback: "Quick Settings"))
-            .navigationBarTitleDisplayMode(.inline)
+
+            Menu {
+                Picker(
+                    L10n.tr("settings.unit_speed", fallback: "Network Speed Unit"),
+                    selection: $engine.speedUnit
+                ) {
+                    ForEach(SpeedUnitPreference.allCases) { unit in
+                        Text(unit.title).tag(unit)
+                    }
+                }
+                .pickerStyle(.inline)
+            } label: {
+                Text(L10n.tr("settings.unit_speed", fallback: "Network Speed Unit"))
+                Text(engine.speedUnit.title)
+                Image(systemName: "speedometer")
+            }
+        } label: {
+            Image(systemName: "gearshape")
         }
-        .frame(width: 310, height: 250)
+        .accessibilityLabel(L10n.tr("quick_settings.title", fallback: "Quick Settings"))
     }
 }

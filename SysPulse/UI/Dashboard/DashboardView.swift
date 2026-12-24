@@ -14,7 +14,6 @@ enum DashboardDestination: Hashable {
 struct DashboardView: View {
     let engine: SystemTelemetryEngine
     let floatingManager: FloatingWindowManager
-    @State private var showQuickSettings = false
     @State private var globalFloatingHaptic = 0
 
     var body: some View {
@@ -316,16 +315,7 @@ struct DashboardView: View {
             .navigationTitle(L10n.tr("dashboard.title", fallback: "System Status"))
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button {
-                        showQuickSettings.toggle()
-                    } label: {
-                        Image(systemName: "gearshape")
-                    }
-                    .accessibilityLabel(L10n.tr("quick_settings.title", fallback: "Quick Settings"))
-                    .popover(isPresented: $showQuickSettings, attachmentAnchor: .rect(.bounds), arrowEdge: .top) {
-                        QuickSettingsPopoverView(engine: engine)
-                            .presentationCompactAdaptation(.popover)
-                    }
+                    QuickSettingsMenu(engine: engine)
                 }
             }
             .navigationDestination(for: DashboardDestination.self) { destination in

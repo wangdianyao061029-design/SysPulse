@@ -274,10 +274,12 @@ final class TelemetryTests: XCTestCase {
             sessionUploadBytes: 12_400_000
         )
 
+        XCTAssertEqual(FloatingOverlaySnapshot.unifiedCanvasSize, CGSize(width: 561, height: 319))
         let expectedSize = CGSize(
             width: FloatingOverlaySnapshot.unifiedCanvasSize.width * 2,
             height: FloatingOverlaySnapshot.unifiedCanvasSize.height * 2
         )
+        XCTAssertEqual(expectedSize, CGSize(width: 1122, height: 638))
 
         let globalConfigs: [[FloatingMetricItem]] = [
             [.cpu],
