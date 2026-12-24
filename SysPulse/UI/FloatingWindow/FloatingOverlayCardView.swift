@@ -640,7 +640,7 @@ struct FloatingOverlayCardView: View {
                 .monospacedDigit()
             }
             .padding(14)
-            .frame(width: 186, maxHeight: .infinity, alignment: .topLeading)
+            .frame(minWidth: 186, maxWidth: 186, maxHeight: .infinity, alignment: .topLeading)
             .background(palette.tileBackground, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
 
             cpuSixCorePanel(compact: false, expanded: true)
@@ -685,7 +685,7 @@ struct FloatingOverlayCardView: View {
                     .lineLimit(1)
             }
             .padding(14)
-            .frame(width: 186, maxHeight: .infinity, alignment: .topLeading)
+            .frame(minWidth: 186, maxWidth: 186, maxHeight: .infinity, alignment: .topLeading)
             .background(palette.tileBackground, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
 
             memoryFiveRowPanel(compact: false, expanded: true)
